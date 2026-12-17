@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="SmartLife Tools - Free smart tools and calculators for everyday life.">
+
+<meta name="theme-color" content="#142b4a">
+
+<title>SmartLife Tools | Smart Tools</title>
+
+<style>
+
+* {
+box-sizing: border-box;
+}
+
+body {
+margin: 0;
+font-family: Arial, sans-serif;
+background: #f4f7fb;
+color: #182337;
+line-height: 1.6;
+}
+
+header {
+background: #142b4a;
+color: white;
+padding: 25px 15px;
+text-align: center;
+}
+
+header h1 {
+margin: 0;
+font-size: 28px;
+}
+
+header p {
+color: #d0ddec;
+}
+
+nav {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 15px;
+padding: 15px;
+background: white;
+flex-wrap: wrap;
+}
+
+nav a {
+text-decoration: none;
+color: #142b4a;
+font-weight: bold;
+}
+
+button {
+background: #1769d2;
+color: white;
+border: none;
+padding: 12px 20px;
+border-radius: 8px;
+cursor: pointer;
+font-size: 15px;
+}
+
+button:hover {
+background: #1054ad;
+}
+
+.container {
+max-width: 850px;
+margin: auto;
+padding: 20px;
+}
+
+.hero {
+background: #e4efff;
+padding: 30px 20px;
+border-radius: 15px;
+text-align: center;
+}
+
+.hero h2 {
+color: #142b4a;
+}
+
+.tools {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 12px;
+margin-top: 20px;
+}
+
+.card {
+background: white;
+padding: 18px 10px;
+border-radius: 12px;
+text-align: center;
+box-shadow: 0 2px 10px #0000000c;
+}
+
+.card h3 {
+font-size: 16px;
+}
+
+.card button {
+font-size: 13px;
+padding: 9px 15px;
+}
+
+.coming {
+color: #78869a;
+font-size: 13px;
+}
+
+.calculator {
+background: white;
+padding: 22px;
+margin-top: 25px;
+border-radius: 15px;
+box-shadow: 0 2px 10px #0000000c;
+}
+
+label {
+display: block;
+font-weight: bold;
+margin-top: 12px;
+}
+
+input {
+width: 100%;
+padding: 13px;
+margin: 8px 0;
+border: 1px solid #ccd5e0;
+border-radius: 7px;
+font-size: 16px;
+}
+
+input:focus {
+outline: 2px solid #1769d2;
+}
+
+#result {
+background: #e4f5e9;
+padding: 15px;
+margin-top: 15px;
+border-radius: 8px;
+font-weight: bold;
+}
+
+#error {
+background: #ffe9e9;
+color: #a32121;
+padding: 12px;
+margin-top: 15px;
+border-radius: 8px;
+}
+
+.hidden {
+display: none;
+}
+
+footer {
+text-align: center;
+padding: 25px;
+color: #68768a;
+}
+
+@media (min-width: 600px) {
+.tools {
+grid-template-columns: repeat(3, 1fr);
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>SmartLife Tools</h1>
+
+<p id="subtitle">
+أدوات ذكية تجعل حياتك أسهل
+</p>
+
+</header>
+
+<nav>
+
+<a href="#home" id="homeLink">الرئيسية</a>
+
+<a href="#tools" id="toolsLink">الأدوات</a>
+
+<a href="#calculator" id="calcLink">حاسبة السيراميك</a>
+
+<button type="button" onclick="toggleLanguage()" id="language">
+English
+</button>
+
+</nav>
+
+<main class="container">
+
+<section class="hero" id="home">
+
+<h2 id="welcome">
+مرحباً بك في عالم الأدوات الذكية
+</h2>
+
+<p id="intro">
+استخدم أدوات مجانية تساعدك على إنجاز أعمالك بسهولة وسرعة.
+</p>
+
+<button type="button"
+onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})"
+id="discover">
+اكتشف الأدوات
+</button>
+
+</section>
+
+<h2 id="toolsTitle">أدواتنا الرقمية</h2>
+
+<section class="tools" id="tools">
+
+<div class="card">
+
+<h3 id="tileName">🏠 حاسبة السيراميك</h3>
+
+<p id="tileDesc">احسب عدد البلاطات المطلوبة.</p>
+
+<button type="button"
+onclick="document.getElementById('calculator').scrollIntoView({behavior:'smooth'})"
+id="tileButton">
+استخدم الأداة
+</button>
+
+</div>
+
+<div class="card">
+
+<h3 id="paintName">🎨 حاسبة الدهانات</h3>
+
+<p id="paintDesc">حساب كمية الطلاء المطلوبة.</p>
+
+<span class="coming" id="paintStatus">قريباً</span>
+
+</div>
+
+<div class="card">
+
+<h3 id="profitName">💰 حاسبة الأرباح</h3>
+
+<p id="profitDesc">احسب أرباح مشروعك.</p>
+
+<span class="coming" id="profitStatus">قريباً</span>
+
+</div>
+
+<div class="card">
+
+<h3 id="electricName">⚡ حاسبة الكهرباء</h3>
+
+<p id="electricDesc">حساب استهلاك الطاقة.</p>
+
+<span class="coming" id="electricStatus">قريباً</span>
+
+</div>
+
+<div class="card">
+
+<h3 id="unitName">📏 تحويل الوحدات</h3>
+
+<p id="unitDesc">تحويل المقاسات والوحدات.</p>
+
+<span class="coming" id="unitStatus">قريباً</span>
+
+</div>
+
+<div class="card">
+
+<h3 id="costName">📊 حاسبة التكاليف</h3>
+
+<p id="costDesc">احسب تكاليف أعمالك.</p>
+
+<span class="coming" id="costStatus">قريباً</span>
+
+</div>
+
+</section>
+
+<section class="calculator" id="calculator">
+
+<h2 id="calcTitle">🏠 حاسبة السيراميك</h2>
+
+<p id="calcDesc">
+أدخل مساحة الأرضية وأبعاد البلاطة.
+</p>
+
+<form id="tileForm">
+
+<label for="area" id="areaLabel">
+مساحة الأرضية (متر مربع)
+</label>
+
+<input
+type="number"
+id="area"
+min="0.000001"
+step="any"
+placeholder="مثلاً 20"
+required
+>
+
+<label for="length" id="lengthLabel">
+طول البلاطة (سم)
+</label>
+
+<input
+type="number"
+id="length"
+min="0.000001"
+step="any"
+placeholder="مثلاً 50"
+required
+>
+
+<label for="width" id="widthLabel">
+عرض البلاطة (سم)
+</label>
+
+<input
+type="number"
+id="width"
+min="0.000001"
+step="any"
+placeholder="مثلاً 50"
+required
+>
+
+<label for="waste" id="wasteLabel">
+نسبة الهدر (%)
+</label>
+
+<input
+type="number"
+id="waste"
+min="0"
+max="100"
+step="any"
+value="0"
+required
+>
+
+<button type="submit" id="calculateButton">
+احسب عدد البلاطات
+</button>
+
+</form>
+
+<div id="error" class="hidden" role="alert"></div>
+
+<div id="result" class="hidden" aria-live="polite"></div>
+
+</section>
+
+</main>
+
+<footer>
+
+<p>SmartLife Tools © 2026</p>
+
+<p id="footerText">
+أدوات ذكية لحياة أسهل
+</p>
+
+</footer>
+
+<script>
+
+"use strict";
+
+let english = false;
+
+const translations = {
+
+ar: {
+
+subtitle: "أدوات ذكية تجعل حياتك أسهل",
+home: "الرئيسية",
+tools: "الأدوات",
+calcLink: "حاسبة السيراميك",
+language: "English",
+welcome: "مرحباً بك في عالم الأدوات الذكية",
+intro: "استخدم أدوات مجانية تساعدك على إنجاز أعمالك بسهولة وسرعة.",
+discover: "اكتشف الأدوات",
+toolsTitle: "أدواتنا الرقمية",
+
+tileName: "🏠 حاسبة السيراميك",
+tileDesc: "احسب عدد البلاطات المطلوبة.",
+tileButton: "استخدم الأداة",
+
+paintName: "🎨 حاسبة الدهانات",
+paintDesc: "حساب كمية الطلاء المطلوبة.",
+profitName: "💰 حاسبة الأرباح",
+profitDesc: "احسب أرباح مشروعك.",
+electricName: "⚡ حاسبة الكهرباء",
+electricDesc: "حساب استهلاك الطاقة.",
+unitName: "📏 تحويل الوحدات",
+unitDesc: "تحويل المقاسات والوحدات.",
+costName: "📊 حاسبة التكاليف",
+costDesc: "احسب تكاليف أعمالك.",
+
+coming: "قريباً",
+
+calcTitle: "🏠 حاسبة السيراميك",
+calcDesc: "أدخل مساحة الأرضية وأبعاد البلاطة.",
+areaLabel: "مساحة الأرضية (متر مربع)",
+lengthLabel: "طول البلاطة (سم)",
+widthLabel: "عرض البلاطة (سم)",
+wasteLabel: "نسبة الهدر (%)",
+calculateButton: "احسب عدد البلاطات",
+
+footer: "أدوات ذكية لحياة أسهل",
+
+invalid: "الرجاء إدخال جميع القيم بشكل صحيح.",
+invalidWaste: "نسبة الهدر يجب أن تكون بين 0 و100.",
+invalidArea: "المساحة يجب أن تكون أكبر من صفر.",
+invalidTile: "أبعاد البلاطة يجب أن تكون أكبر من صفر.",
+
+result: "عدد البلاطات المطلوب",
+tileArea: "مساحة البلاطة",
+totalArea: "المساحة بعد إضافة الهدر",
+unit: "بلاطة",
+square: "متر مربع"
+
+},
+
+en: {
+
+subtitle: "Smart tools to make your life easier",
+home: "Home",
+tools: "Tools",
+calcLink: "Tile Calculator",
+language: "العربية",
+welcome: "Welcome to SmartLife Tools",
+intro: "Free tools to help you work faster and easier.",
+discover: "Explore Tools",
+toolsTitle: "Our Digital Tools",
+
+tileName: "🏠 Tile Calculator",
+tileDesc: "Calculate the number of required tiles.",
+tileButton: "Use Tool",
+
+paintName: "🎨 Paint Calculator",
+paintDesc: "Calculate required paint.",
+profitName: "💰 Profit Calculator",
+profitDesc: "Calculate your business profits.",
+electricName: "⚡ Electricity Calculator",
+electricDesc: "Calculate energy consumption.",
+unitName: "📏 Unit Converter",
+unitDesc: "Convert measurements and units.",
+costName: "📊 Cost Calculator",
+costDesc: "Calculate project costs.",
+
+coming: "Coming Soon",
+
+calcTitle: "🏠 Tile Calculator",
+calcDesc: "Enter floor area and tile dimensions.",
+areaLabel: "Floor area (m²)",
+lengthLabel: "Tile length (cm)",
+widthLabel: "Tile width (cm)",
+wasteLabel: "Waste percentage (%)",
+calculateButton: "Calculate Tiles",
+
+footer: "Smart tools for an easier life",
+
+invalid: "Please enter all values correctly.",
+invalidWaste: "Waste must be between 0 and 100.",
+invalidArea: "Area must be greater than zero.",
+invalidTile: "Tile dimensions must be greater than zero.",
+
+result: "Required number of tiles",
+tileArea: "Tile area",
+totalArea: "Area including waste",
+unit: "tiles",
+square: "m²"
+
+}
+
+};
+
+function toggleLanguage() {
+
+english = !english;
+
+const lang = english ? "en" : "ar";
+const t = translations[lang];
+
+document.documentElement.lang = lang;
+document.documentElement.dir = english ? "ltr" : "rtl";
+
+const ids = {
+
+subtitle: "subtitle",
+home: "homeLink",
+tools: "toolsLink",
+calcLink: "calcLink",
+language: "language",
+welcome: "welcome",
+intro: "intro",
+discover: "discover",
+toolsTitle: "toolsTitle",
+
+tileName: "tileName",
+tileDesc: "tileDesc",
+tileButton: "tileButton",
+
+paintName: "paintName",
+paintDesc: "paintDesc",
+profitName: "profitName",
+profitDesc: "profitDesc",
+electricName: "electricName",
+electricDesc: "electricDesc",
+unitName: "unitName",
+unitDesc: "unitDesc",
+costName: "costName",
+costDesc: "costDesc",
+
+coming: [
+"paintStatus",
+"profitStatus",
+"electricStatus",
+"unitStatus",
+"costStatus"
+],
+
+calcTitle: "calcTitle",
+calcDesc: "calcDesc",
+areaLabel: "areaLabel",
+lengthLabel: "lengthLabel",
+widthLabel: "widthLabel",
+wasteLabel: "wasteLabel",
+calculateButton: "calculateButton",
+footer: "footerText"
+
+};
+
+for (const key in ids) {
+
+if (key === "coming") {
+
+ids[key].forEach(id => {
+document.getElementById(id).textContent = t.coming;
+});
+
+} else {
+
+document.getElementById(ids[key]).textContent = t[key];
+
+}
+
+}
+
+clearMessages();
+
+}
+
+function clearMessages() {
+
+document.getElementById("error").classList.add("hidden");
+document.getElementById("result").classList.add("hidden");
+
+}
+
+document.getElementById("tileForm").addEventListener("submit", function(event) {
+
+event.preventDefault();
+
+clearMessages();
+
+const t = translations[english ? "en" : "ar"];
+
+const area = Number(document.getElementById("area").value);
+const length = Number(document.getElementById("length").value);
+const width = Number(document.getElementById("width").value);
+const waste = Number(document.getElementById("waste").value);
+
+const error = document.getElementById("error");
+const result = document.getElementById("result");
+
+function showError(message) {
+
+error.textContent = message;
+error.classList.remove("hidden");
+
+}
+
+if (
+document.getElementById("area").value === "" ||
+document.getElementById("length").value === "" ||
+document.getElementById("width").value === "" ||
+document.getElementById("waste").value === "" ||
+!Number.isFinite(area) ||
+!Number.isFinite(length) ||
+!Number.isFinite(width) ||
+!Number.isFinite(waste)
+) {
+
+showError(t.invalid);
+return;
+
+}
+
+if (area <= 0) {
+
+showError(t.invalidArea);
+return;
+
+}
+
+if (length <= 0 || width <= 0) {
+
+showError(t.invalidTile);
+return;
+
+}
+
+if (waste < 0 || waste > 100) {
+
+showError(t.invalidWaste);
+return;
+
+}
+
+const tileArea = (length / 100) * (width / 100);
+
+const totalArea = area * (1 + waste / 100);
+
+const count = Math.ceil(totalArea / tileArea);
+
+if (!Number.isSafeInteger(count) || !Number.isFinite(tileArea)) {
+
+showError(t.invalid);
+return;
+
+}
+
+const numberFormat = new Intl.NumberFormat(
+english ? "en-US" : "ar"
+);
+
+result.textContent =
+t.result + ": " + numberFormat.format(count) + " " + t.unit +
+" | " + t.tileArea + ": " + numberFormat.format(tileArea) + " " + t.square +
+" | " + t.totalArea + ": " + numberFormat.format(totalArea) + " " + t.square;
+
+result.classList.remove("hidden");
+
+});
+
+document.getElementById("tileForm").addEventListener("input", clearMessages);
+
+</script>
+
+</body>
+</html>

@@ -1,279 +1,129 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="SmartLife Tools - حاسبة سيراميك الأرضيات والحوائط بدقة وسهولة">
-<meta name="theme-color" content="#142b4a">
-<title>حاسبة السيراميك | SmartLife Tools</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="SmartLife Tools: حاسبات مجانية للسيراميك والخرسانة والبلوك والدهانات">
+<meta name="theme-color" content="#142b4a"><title>SmartLife Tools</title>
 <style>
-:root{--navy:#142b4a;--blue:#1769d2;--bg:#f3f6fb;--ink:#182337;--muted:#65748a;--line:#dce4ee;--green:#e8f6ed;--red:#fff0f0}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans Arabic",sans-serif;line-height:1.6}
-header{background:var(--navy);color:#fff;padding:22px 16px;text-align:center}
-header h1{margin:0;font-size:clamp(25px,5vw,34px)}
-header p{margin:6px 0 0;color:#d9e5f4}
-.topbar{background:#fff;padding:12px 16px;display:flex;justify-content:center;gap:10px;align-items:center;border-bottom:1px solid var(--line)}
-button{border:0;border-radius:9px;padding:11px 16px;background:var(--blue);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid #f0b429;outline-offset:2px}
-button.secondary{background:#e8eef7;color:var(--navy)}
-button.danger{background:#a92c37}
-main{max-width:900px;margin:20px auto;padding:0 14px 32px}
-.intro,.panel,.room{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
-.intro{background:#e5efff;border:0;text-align:center}
-h2{font-size:21px;margin:0 0 12px;color:var(--navy)}
-h3{font-size:18px;margin:0 0 12px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.field label{display:block;font-weight:700;margin:0 0 5px}
-.field input{width:100%;min-width:0;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;background:#fff;color:var(--ink)}
-.hint{font-size:13px;color:var(--muted);margin-top:4px}
-.room-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
-.room-head h3{margin:0}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
-.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.result-card{background:#f6f9fd;border:1px solid var(--line);border-radius:10px;padding:14px}
-.result-card strong{display:block;color:var(--navy);font-size:24px;margin-top:5px;overflow-wrap:anywhere}
-.result-card small{color:var(--muted)}
-.notice{padding:12px;border-radius:9px;margin-top:12px}
-.error{background:var(--red);color:#9b1c28}
-.success{background:var(--green);color:#14532d}
-.hidden{display:none!important}
+:root{--navy:#142b4a;--blue:#1769d2;--bg:#f3f6fb;--ink:#182337;--line:#dce4ee;--muted:#65748a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;line-height:1.6}
+header{background:var(--navy);color:white;text-align:center;padding:22px 12px}header h1{margin:0;font-size:30px}header p{margin:5px 0;color:#d9e5f4}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;background:white;padding:12px;border-bottom:1px solid var(--line)}
+button{border:0;border-radius:9px;padding:11px 14px;background:var(--blue);color:white;font-size:15px;font-weight:bold;cursor:pointer}
+button.secondary{background:#e8eef7;color:var(--navy)}button.active{background:var(--navy);color:white}
+main{max-width:850px;margin:20px auto;padding:0 13px 30px}.intro,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:15px}
+.intro{background:#e5efff;border:0;text-align:center}h2{font-size:21px;color:var(--navy);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-weight:bold;margin-bottom:5px}
+input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.card{background:#f6f9fd;border:1px solid var(--line);border-radius:10px;padding:13px;overflow-wrap:anywhere}.card strong{display:block;color:var(--navy);font-size:23px;margin-top:4px}.card small,.hint{color:var(--muted);font-size:13px}
+.tool{display:none}.tool.active{display:block}.error{background:#fff0f0;color:#9b1c28;padding:10px;border-radius:8px;margin-top:10px}.hidden{display:none!important}
+.warning{background:#fff8e7;border-right:4px solid #e2a52c;padding:11px;border-radius:7px;font-size:13px;color:#624b19;margin-top:12px}
 footer{text-align:center;color:var(--muted);padding:18px}
-@media(max-width:560px){.grid,.results{grid-template-columns:1fr}.intro,.panel,.room{padding:15px}.room-head{align-items:flex-start}}
-</style>
-</head>
+@media(max-width:560px){.grid,.results{grid-template-columns:1fr}nav button{flex:1 1 40%}}
+</style></head>
 <body>
-<header>
-<h1>SmartLife Tools</h1>
-<p data-i18n="tagline">أدوات ذكية تجعل حياتك أسهل</p>
-</header>
-<div class="topbar">
-<button class="secondary" id="langBtn" type="button">English</button>
-<a href="#calculator" style="color:#142b4a;font-weight:700;text-decoration:none" data-i18n="navCalc">حاسبة السيراميك</a>
-</div>
-<main id="calculator">
-<section class="intro">
-<h2 data-i18n="title">حاسبة السيراميك المتقدمة</h2>
-<p data-i18n="intro">احسب بلاط الأرضيات والحوائط، مع خصم الفتحات وإضافة نسبة الهدر.</p>
+<header><h1>SmartLife Tools</h1><p data-t="tagline">أدوات ذكية تجعل حياتك أسهل</p></header>
+<nav>
+<button id="language" class="secondary">English</button>
+<button class="tab active" data-id="tiles" data-t="tilesTab">حاسبة السيراميك</button>
+<button class="tab" data-id="concrete" data-t="concreteTab">حاسبة الخرسانة</button>
+<button class="tab" data-id="blocks" data-t="blocksTab">حاسبة البلوك</button>
+<button class="tab" data-id="paint" data-t="paintTab">حاسبة الدهانات</button>
+</nav>
+<main>
+<div class="intro"><h2 data-t="welcome">أدوات البناء والتشطيب</h2><p data-t="intro">حسابات تقديرية تساعدك على تخطيط الكميات قبل الشراء.</p></div>
+
+<section id="tiles" class="tool active">
+<div class="panel"><h2 data-t="tileSize">أبعاد البلاط</h2><div class="grid">
+<div class="field"><label data-t="fL">طول بلاطة الأرضية (سم)</label><input id="fL" type="number" min=".01" value="50"></div>
+<div class="field"><label data-t="fW">عرض بلاطة الأرضية (سم)</label><input id="fW" type="number" min=".01" value="50"></div>
+<div class="field"><label data-t="wL">طول بلاطة الحائط (سم)</label><input id="wL" type="number" min=".01" value="30"></div>
+<div class="field"><label data-t="wW">عرض بلاطة الحائط (سم)</label><input id="wW" type="number" min=".01" value="60"></div></div></div>
+<div class="panel"><h2 data-t="roomArea">مساحات الغرف</h2><div id="rooms">
+<div class="grid room"><div class="field"><label data-t="floor">مساحة الأرضية (م²)</label><input data-k="floor" type="number" min="0" value="9"></div>
+<div class="field"><label data-t="wall">مساحة الحوائط الإجمالية (م²)</label><input data-k="wall" type="number" min="0" value="17"></div>
+<div class="field"><label data-t="opening">مساحة الفتحات المراد خصمها (م²)</label><input data-k="opening" type="number" min="0" value="0"></div></div></div>
+<div class="actions"><button id="addRoom" class="secondary" data-t="addRoom">+ إضافة غرفة</button></div>
+<div class="grid"><div class="field"><label data-t="fwaste">هدر الأرضيات (%)</label><input id="fwaste" type="number" min="0" max="100" value="10"></div>
+<div class="field"><label data-t="wwaste">هدر الحوائط (%)</label><input id="wwaste" type="number" min="0" max="100" value="10"></div></div>
+<div class="actions"><button id="tileCalc" data-t="calculate">احسب</button><button id="tileReset" class="secondary" data-t="reset">إعادة ضبط</button></div>
+<div id="tileErr" class="error hidden"></div><div id="tileOut" class="results hidden"></div>
+<p class="hint" data-t="tileNote">يتم تقريب عدد البلاطات للأعلى. لا يشمل الحساب اختلافات القص أو اتجاه التركيب.</p></div>
 </section>
 
-<section class="panel">
-<h2 data-i18n="tileSizes">أبعاد البلاط</h2>
+<section id="concrete" class="tool"><div class="panel"><h2 data-t="concreteTitle">حاسبة مكونات الخرسانة</h2>
+<p class="hint" data-t="concreteIntro">تقدير لخلطة حجمية اسمية 1:2:4 (أسمنت:رمل:حصى).</p>
 <div class="grid">
-<div class="field"><label for="floorL" data-i18n="floorLength">طول بلاطة الأرضية (سم)</label><input id="floorL" type="number" min="0.01" step="any" inputmode="decimal" value="50"></div>
-<div class="field"><label for="floorW" data-i18n="floorWidth">عرض بلاطة الأرضية (سم)</label><input id="floorW" type="number" min="0.01" step="any" inputmode="decimal" value="50"></div>
-<div class="field"><label for="wallL" data-i18n="wallLength">طول بلاطة الحائط (سم)</label><input id="wallL" type="number" min="0.01" step="any" inputmode="decimal" value="30"></div>
-<div class="field"><label for="wallW" data-i18n="wallWidth">عرض بلاطة الحائط (سم)</label><input id="wallW" type="number" min="0.01" step="any" inputmode="decimal" value="60"></div>
-</div>
-<p class="hint" data-i18n="tileHint">يمكنك إدخال مقاس مختلف للأرضيات والحوائط.</p>
-</section>
+<div class="field"><label data-t="length">الطول (متر)</label><input id="cl" type="number" min=".001" value="4"></div>
+<div class="field"><label data-t="width">العرض (متر)</label><input id="cw" type="number" min=".001" value="3"></div>
+<div class="field"><label data-t="depth">السُمك/الارتفاع (متر)</label><input id="cd" type="number" min=".001" value=".1"></div>
+<div class="field"><label data-t="extra">زيادة احتياطية (%)</label><input id="ce" type="number" min="0" max="100" value="5"></div></div>
+<div class="actions"><button id="concreteCalc" data-t="calculate">احسب</button><button id="concreteReset" class="secondary" data-t="reset">إعادة ضبط</button></div>
+<div id="concreteErr" class="error hidden"></div><div id="concreteOut" class="results hidden"></div>
+<div class="warning" data-t="concreteWarning">هذه أرقام تقريبية للتخطيط وليست تصميماً إنشائياً. لا تعتمد عليها لتحديد خلطة العناصر الحاملة؛ يجب الرجوع إلى مهندس مختص والمواصفات المحلية.</div></div></section>
 
-<section class="panel">
-<div class="room-head">
-<h2 data-i18n="spaces">الغرف والمساحات</h2>
-<button type="button" id="addRoom" class="secondary" data-i18n="addRoom">+ إضافة غرفة</button>
-</div>
-<div id="rooms">
-<div class="room" data-room>
-<div class="room-head"><h3 data-i18n="room">الغرفة 1</h3></div>
+<section id="blocks" class="tool"><div class="panel"><h2 data-t="blocksTitle">حاسبة عدد البلوك</h2>
 <div class="grid">
-<div class="field"><label data-i18n="floorArea">مساحة الأرضية (م²)</label><input data-kind="floor" type="number" min="0" step="any" inputmode="decimal" placeholder="مثلاً 9" value="9"></div>
-<div class="field"><label data-i18n="wallArea">مساحة الحوائط الإجمالية (م²)</label><input data-kind="wall" type="number" min="0" step="any" inputmode="decimal" placeholder="مثلاً 17" value="17"></div>
-<div class="field"><label data-i18n="openings">مساحة الأبواب والنوافذ المراد خصمها (م²)</label><input data-kind="openings" type="number" min="0" step="any" inputmode="decimal" placeholder="0" value="0"></div>
-</div>
-</div>
-</div>
-<p class="hint" data-i18n="areaHint">أدخل مساحة الحوائط قبل خصم الأبواب والنوافذ. اترك الخصم صفراً إذا لا تريد خصم الفتحات.</p>
-</section>
+<div class="field"><label data-t="netArea">مساحة الجدار الصافية (م²)</label><input id="ba" type="number" min=".001" value="20"></div>
+<div class="field"><label data-t="blockL">طول البلوك (سم)</label><input id="bl" type="number" min=".1" value="40"></div>
+<div class="field"><label data-t="blockH">ارتفاع البلوك (سم)</label><input id="bh" type="number" min=".1" value="20"></div>
+<div class="field"><label data-t="blockWaste">هدر/كسر (%)</label><input id="be" type="number" min="0" max="100" value="5"></div></div>
+<div class="actions"><button id="blockCalc" data-t="calculate">احسب</button><button id="blockReset" class="secondary" data-t="reset">إعادة ضبط</button></div>
+<div id="blockErr" class="error hidden"></div><div id="blockOut" class="results hidden"></div>
+<p class="hint" data-t="blockNote">أدخل المساحة بعد خصم الفتحات. لا يشمل الحساب مونة البناء أو الأعمدة أو تفاصيل الربط والقص.</p></div></section>
 
-<section class="panel">
-<h2 data-i18n="wasteTitle">نسبة الهدر</h2>
+<section id="paint" class="tool"><div class="panel"><h2 data-t="paintTitle">حاسبة كمية الدهان</h2>
 <div class="grid">
-<div class="field"><label for="floorWaste" data-i18n="floorWaste">هدر الأرضيات (%)</label><input id="floorWaste" type="number" min="0" max="100" step="any" inputmode="decimal" value="10"></div>
-<div class="field"><label for="wallWaste" data-i18n="wallWaste">هدر الحوائط (%)</label><input id="wallWaste" type="number" min="0" max="100" step="any" inputmode="decimal" value="10"></div>
-</div>
-</section>
-
-<section class="panel">
-<button type="button" id="calculate" data-i18n="calculate">احسب الكمية المطلوبة</button>
-<button type="button" id="reset" class="secondary" data-i18n="reset">إعادة ضبط</button>
-<div id="message" class="notice hidden" role="alert" aria-live="polite"></div>
-<div id="output" class="hidden" aria-live="polite">
-<h2 style="margin-top:18px" data-i18n="results">النتائج</h2>
-<div class="results">
-<div class="result-card"><span data-i18n="floorTiles">بلاط الأرضيات المطلوب</span><strong id="floorCount">—</strong><small id="floorDetail"></small></div>
-<div class="result-card"><span data-i18n="wallTiles">بلاط الحوائط المطلوب</span><strong id="wallCount">—</strong><small id="wallDetail"></small></div>
-<div class="result-card"><span data-i18n="netWall">مساحة الحوائط بعد الخصم</span><strong id="netWall">—</strong><small data-i18n="sqm">متر مربع</small></div>
-<div class="result-card"><span data-i18n="floorTotal">إجمالي مساحة الأرضيات</span><strong id="floorTotal">—</strong><small data-i18n="sqm">متر مربع</small></div>
-</div>
-<p class="hint" data-i18n="rounding">يتم تقريب عدد البلاطات إلى العدد الصحيح الأعلى لضمان كفاية الكمية. النتيجة تقديرية ولا تشمل اختلافات القص أو اتجاه تركيب البلاط.</p>
-</div>
-</section>
-</main>
-<footer>SmartLife Tools © <span id="year"></span></footer>
-
+<div class="field"><label data-t="paintArea">المساحة المراد دهانها (م²)</label><input id="pa" type="number" min=".001" value="50"></div>
+<div class="field"><label data-t="coverage">تغطية اللتر (م² لكل وجه)</label><input id="pc" type="number" min=".001" value="10"></div>
+<div class="field"><label data-t="coats">عدد الأوجه</label><input id="pn" type="number" min="1" max="20" step="1" value="2"></div>
+<div class="field"><label data-t="paintWaste">زيادة احتياطية (%)</label><input id="pe" type="number" min="0" max="100" value="10"></div></div>
+<div class="actions"><button id="paintCalc" data-t="calculate">احسب</button><button id="paintReset" class="secondary" data-t="reset">إعادة ضبط</button></div>
+<div id="paintErr" class="error hidden"></div><div id="paintOut" class="results hidden"></div>
+<p class="hint" data-t="paintNote">التغطية الفعلية تختلف حسب نوع الدهان وخشونة السطح وطريقة التطبيق. استخدم بيانات العبوة عند توفرها.</p></div></section>
+</main><footer>SmartLife Tools © <span id="year"></span></footer>
 <script>
 "use strict";
-
-const translations = {
-ar: {
-tagline:"أدوات ذكية تجعل حياتك أسهل",navCalc:"حاسبة السيراميك",title:"حاسبة السيراميك المتقدمة",
-intro:"احسب بلاط الأرضيات والحوائط، مع خصم الفتحات وإضافة نسبة الهدر.",
-tileSizes:"أبعاد البلاط",floorLength:"طول بلاطة الأرضية (سم)",floorWidth:"عرض بلاطة الأرضية (سم)",
-wallLength:"طول بلاطة الحائط (سم)",wallWidth:"عرض بلاطة الحائط (سم)",
-tileHint:"يمكنك إدخال مقاس مختلف للأرضيات والحوائط.",spaces:"الغرف والمساحات",addRoom:"+ إضافة غرفة",
-room:"الغرفة",floorArea:"مساحة الأرضية (م²)",wallArea:"مساحة الحوائط الإجمالية (م²)",
-openings:"مساحة الأبواب والنوافذ المراد خصمها (م²)",
-areaHint:"أدخل مساحة الحوائط قبل خصم الأبواب والنوافذ. اترك الخصم صفراً إذا لا تريد خصم الفتحات.",
-wasteTitle:"نسبة الهدر",floorWaste:"هدر الأرضيات (%)",wallWaste:"هدر الحوائط (%)",
-calculate:"احسب الكمية المطلوبة",reset:"إعادة ضبط",results:"النتائج",
-floorTiles:"بلاط الأرضيات المطلوب",wallTiles:"بلاط الحوائط المطلوب",netWall:"مساحة الحوائط بعد الخصم",
-floorTotal:"إجمالي مساحة الأرضيات",sqm:"متر مربع",
-rounding:"يتم تقريب عدد البلاطات إلى العدد الصحيح الأعلى لضمان كفاية الكمية. النتيجة تقديرية ولا تشمل اختلافات القص أو اتجاه تركيب البلاط.",
-remove:"حذف",errNumber:"تحقق من إدخال أرقام صحيحة في جميع الحقول.",errTile:"أبعاد البلاط يجب أن تكون أكبر من صفر.",
-errWaste:"نسبة الهدر يجب أن تكون بين 0 و100.",errArea:"المساحات والفتحات لا يمكن أن تكون سالبة.",
-errOpening:"مساحة الفتحات لا يمكن أن تتجاوز مساحة الحوائط في أي غرفة.",
-errEmpty:"أضف غرفة واحدة على الأقل وأدخل بياناتها.",errHuge:"الأرقام المدخلة كبيرة جداً ولا يمكن حسابها بأمان.",
-tileArea:"مساحة البلاطة",withWaste:"المساحة بعد الهدر",added:"تمت إضافة غرفة",floorSum:"مجموع الأرضيات"
-},
-en: {
-tagline:"Smart tools to make your life easier",navCalc:"Tile calculator",title:"Advanced Tile Calculator",
-intro:"Calculate floor and wall tiles, subtract openings, and include a waste allowance.",
-tileSizes:"Tile dimensions",floorLength:"Floor tile length (cm)",floorWidth:"Floor tile width (cm)",
-wallLength:"Wall tile length (cm)",wallWidth:"Wall tile width (cm)",
-tileHint:"Floor and wall tiles can have different dimensions.",spaces:"Rooms and areas",addRoom:"+ Add room",
-room:"Room",floorArea:"Floor area (m²)",wallArea:"Gross wall area (m²)",
-openings:"Doors and windows area to subtract (m²)",
-areaHint:"Enter wall area before subtracting doors and windows. Leave openings at zero if you do not want a deduction.",
-wasteTitle:"Waste allowance",floorWaste:"Floor waste (%)",wallWaste:"Wall waste (%)",
-calculate:"Calculate required quantity",reset:"Reset",results:"Results",
-floorTiles:"Required floor tiles",wallTiles:"Required wall tiles",netWall:"Net wall area",
-floorTotal:"Total floor area",sqm:"square metres",
-rounding:"Tile counts are rounded up to the next whole tile. This is an estimate and does not account for cutting patterns or tile-laying direction.",
-remove:"Remove",errNumber:"Please enter valid numbers in all fields.",errTile:"Tile dimensions must be greater than zero.",
-errWaste:"Waste must be between 0 and 100.",errArea:"Areas and openings cannot be negative.",
-errOpening:"Opening area cannot exceed the wall area in any room.",
-errEmpty:"Add at least one room and enter its details.",errHuge:"The entered values are too large to calculate safely.",
-tileArea:"Tile area",withWaste:"Area including waste",added:"Room added",floorSum:"Total floor area"
-}
+const words={
+ar:{tagline:"أدوات ذكية تجعل حياتك أسهل",tilesTab:"حاسبة السيراميك",concreteTab:"حاسبة الخرسانة",blocksTab:"حاسبة البلوك",paintTab:"حاسبة الدهانات",welcome:"أدوات البناء والتشطيب",intro:"حسابات تقديرية تساعدك على تخطيط الكميات قبل الشراء.",tileSize:"أبعاد البلاط",fL:"طول بلاطة الأرضية (سم)",fW:"عرض بلاطة الأرضية (سم)",wL:"طول بلاطة الحائط (سم)",wW:"عرض بلاطة الحائط (سم)",roomArea:"مساحات الغرف",floor:"مساحة الأرضية (م²)",wall:"مساحة الحوائط الإجمالية (م²)",opening:"مساحة الفتحات المراد خصمها (م²)",addRoom:"+ إضافة غرفة",fwaste:"هدر الأرضيات (%)",wwaste:"هدر الحوائط (%)",calculate:"احسب",reset:"إعادة ضبط",tileNote:"يتم تقريب عدد البلاطات للأعلى. لا يشمل الحساب اختلافات القص أو اتجاه التركيب.",concreteTitle:"حاسبة مكونات الخرسانة",concreteIntro:"تقدير لخلطة حجمية اسمية 1:2:4 (أسمنت:رمل:حصى).",length:"الطول (متر)",width:"العرض (متر)",depth:"السُمك/الارتفاع (متر)",extra:"زيادة احتياطية (%)",concreteWarning:"هذه أرقام تقريبية للتخطيط وليست تصميماً إنشائياً. لا تعتمد عليها لتحديد خلطة العناصر الحاملة؛ يجب الرجوع إلى مهندس مختص والمواصفات المحلية.",blocksTitle:"حاسبة عدد البلوك",netArea:"مساحة الجدار الصافية (م²)",blockL:"طول البلوك (سم)",blockH:"ارتفاع البلوك (سم)",blockWaste:"هدر/كسر (%)",blockNote:"أدخل المساحة بعد خصم الفتحات. لا يشمل الحساب مونة البناء أو الأعمدة أو تفاصيل الربط والقص.",paintTitle:"حاسبة كمية الدهان",paintArea:"المساحة المراد دهانها (م²)",coverage:"تغطية اللتر (م² لكل وجه)",coats:"عدد الأوجه",paintWaste:"زيادة احتياطية (%)",paintNote:"التغطية الفعلية تختلف حسب نوع الدهان وخشونة السطح وطريقة التطبيق. استخدم بيانات العبوة عند توفرها.",err:"راجع القيم المدخلة؛ يجب أن تكون الأرقام موجبة أو صفراً حيث يسمح، والنسب بين 0 و100.",openingErr:"مساحة الفتحات لا يمكن أن تتجاوز مساحة الحوائط.",big:"القيم المدخلة كبيرة جداً.",floorTiles:"بلاط الأرضيات المطلوب",wallTiles:"بلاط الحوائط المطلوب",netWall:"مساحة الحوائط الصافية",tileArea:"مساحة البلاطة",afterWaste:"المساحة بعد الهدر",m2:"م²",m3:"م³",coats:"عدد الأوجه",wet:"حجم الخرسانة",bags:"أكياس أسمنت 50 كجم تقريباً",cement:"حجم الأسمنت",sand:"حجم الرمل",aggregate:"حجم الحصى",dry:"الحجم الجاف التقديري",blockCount:"عدد وحدات البلوك",face:"مساحة وجه البلوك",litres:"كمية الدهان",before:"الكمية قبل الاحتياط",approx:"تقريباً"},
+en:{tagline:"Smart tools to make your life easier",tilesTab:"Tile calculator",concreteTab:"Concrete calculator",blocksTab:"Block calculator",paintTab:"Paint calculator",welcome:"Building and finishing tools",intro:"Practical estimates to help plan quantities before buying.",tileSize:"Tile dimensions",fL:"Floor tile length (cm)",fW:"Floor tile width (cm)",wL:"Wall tile length (cm)",wW:"Wall tile width (cm)",roomArea:"Room areas",floor:"Floor area (m²)",wall:"Gross wall area (m²)",opening:"Openings to deduct (m²)",addRoom:"+ Add room",fwaste:"Floor waste (%)",wwaste:"Wall waste (%)",calculate:"Calculate",reset:"Reset",tileNote:"Tile quantities are rounded up. Cutting patterns and laying direction are not included.",concreteTitle:"Concrete material estimate",concreteIntro:"Estimate for a nominal 1:2:4 volume mix (cement:sand:aggregate).",length:"Length (m)",width:"Width (m)",depth:"Thickness/height (m)",extra:"Extra allowance (%)",concreteWarning:"Planning estimate only, not structural design. Do not use it to specify load-bearing concrete; consult a qualified engineer and local specifications.",blocksTitle:"Block quantity calculator",netArea:"Net wall area (m²)",blockL:"Block length (cm)",blockH:"Block height (cm)",blockWaste:"Breakage allowance (%)",blockNote:"Enter area after deducting openings. Mortar, columns, bonds and detailed cutting are excluded.",paintTitle:"Paint quantity calculator",paintArea:"Area to paint (m²)",coverage:"Coverage per litre (m² per coat)",coats:"Number of coats",paintWaste:"Extra allowance (%)",paintNote:"Actual coverage varies by paint, surface and application. Use product-can data when available.",err:"Check the entered values. Required numbers must be positive; percentages must be 0–100.",openingErr:"Opening area cannot exceed gross wall area.",big:"Entered values are too large.",floorTiles:"Required floor tiles",wallTiles:"Required wall tiles",netWall:"Net wall area",tileArea:"Tile area",afterWaste:"Area including waste",m2:"m²",m3:"m³",coats:"Number of coats",wet:"Concrete volume",bags:"Approx. 50 kg cement bags",cement:"Cement volume",sand:"Sand volume",aggregate:"Aggregate volume",dry:"Estimated dry volume",blockCount:"Block units",face:"Block face area",litres:"Paint required",before:"Quantity before allowance",approx:"Approx."}
 };
-
-let lang = "ar";
-const $ = id => document.getElementById(id);
-const num = value => Number(value);
-const fmt = value => new Intl.NumberFormat(lang === "ar" ? "ar" : "en-US",{maximumFractionDigits:2}).format(value);
-
-function applyLanguage(){
-  const t=translations[lang];
-  document.documentElement.lang=lang;
-  document.documentElement.dir=lang==="ar"?"rtl":"ltr";
-  document.querySelectorAll("[data-i18n]").forEach(el=>{
-    const key=el.getAttribute("data-i18n");
-    if(t[key]) el.textContent=t[key];
-  });
-  $("langBtn").textContent=lang==="ar"?"English":"العربية";
-  document.querySelectorAll("[data-room]").forEach((room,index)=>{
-    room.querySelector("h3").textContent=t.room+" "+(index+1);
-    const remove=room.querySelector(".remove-room");
-    if(remove) remove.textContent=t.remove;
-    room.querySelectorAll("[data-room-label]").forEach(label=>{label.textContent=t[label.getAttribute("data-room-label")];});
-  });
-  $("message").classList.add("hidden");
-  $("output").classList.add("hidden");
-}
-
-function addRoom(floor="",wall="",openings="0"){
-  const box=document.createElement("section");
-  box.className="room";
-  box.setAttribute("data-room","");
-  const head=document.createElement("div");
-  head.className="room-head";
-  const h=document.createElement("h3");
-  const del=document.createElement("button");
-  del.type="button"; del.className="danger remove-room";
-  del.addEventListener("click",()=>{box.remove();renumberRooms();});
-  head.append(h,del);
-  const grid=document.createElement("div"); grid.className="grid";
-  const fields=[
-    ["floor","floorArea",floor],["wall","wallArea",wall],["openings","openings",openings]
-  ];
-  fields.forEach(([kind,key,value])=>{
-    const wrap=document.createElement("div");wrap.className="field";
-    const label=document.createElement("label");label.textContent=translations[lang][key];label.setAttribute("data-room-label",key);
-    const input=document.createElement("input");input.type="number";input.min="0";input.step="any";input.inputMode="decimal";input.value=value;
-    input.setAttribute("data-kind",kind);
-    wrap.append(label,input);grid.append(wrap);
-  });
-  box.append(head,grid);$("rooms").append(box);renumberRooms();
-}
-
-function renumberRooms(){
-  document.querySelectorAll("[data-room]").forEach((room,index)=>{
-    room.querySelector("h3").textContent=translations[lang].room+" "+(index+1);
-    const remove=room.querySelector(".remove-room");
-    if(remove) remove.textContent=translations[lang].remove;
-    room.querySelectorAll("[data-room-label]").forEach(label=>{label.textContent=translations[lang][label.getAttribute("data-room-label")];});
-  });
-}
-
-function readPositive(id,allowZero=false){
-  const input=$(id), raw=input.value.trim(), value=num(raw);
-  if(raw===""||!Number.isFinite(value)||(allowZero?value<0:value<=0)) return null;
-  return value;
-}
-
-function calculate(){
-  const t=translations[lang];
-  $("message").classList.add("hidden");$("output").classList.add("hidden");
-  const fL=readPositive("floorL"),fW=readPositive("floorW"),wL=readPositive("wallL"),wW=readPositive("wallW");
-  const fWaste=readPositive("floorWaste",true),wWaste=readPositive("wallWaste",true);
-  if([fL,fW,wL,wW].some(v=>v===null)){showError(t.errTile);return;}
-  if(fWaste===null||wWaste===null||fWaste>100||wWaste>100){showError(t.errWaste);return;}
-  const rooms=[...document.querySelectorAll("[data-room]")];
-  if(!rooms.length){showError(t.errEmpty);return;}
-  let floorArea=0,wallGross=0,openings=0;
-  for(const room of rooms){
-    const get=kind=>room.querySelector(`[data-kind="${kind}"]`).value.trim();
-    const values=["floor","wall","openings"].map(kind=>({raw:get(kind),value:num(get(kind))}));
-    if(values.some(x=>x.raw===""||!Number.isFinite(x.value))){showError(t.errNumber);return;}
-    if(values.some(x=>x.value<0)){showError(t.errArea);return;}
-    const [fa,wa,op]=values.map(x=>x.value);
-    if(op>wa){showError(t.errOpening);return;}
-    floorArea+=fa;wallGross+=wa;openings+=op;
-  }
-  const netWall=wallGross-openings;
-  const floorWithWaste=floorArea*(1+fWaste/100);
-  const wallWithWaste=netWall*(1+wWaste/100);
-  const floorTileArea=(fL/100)*(fW/100);
-  const wallTileArea=(wL/100)*(wW/100);
-  const floorCount=Math.ceil(floorWithWaste/floorTileArea);
-  const wallCount=Math.ceil(wallWithWaste/wallTileArea);
-  if(![floorCount,wallCount,floorWithWaste,wallWithWaste].every(Number.isFinite)||floorCount>Number.MAX_SAFE_INTEGER||wallCount>Number.MAX_SAFE_INTEGER){showError(t.errHuge);return;}
-  $("floorCount").textContent=fmt(floorCount);
-  $("wallCount").textContent=fmt(wallCount);
-  $("netWall").textContent=fmt(netWall);
-  $("floorTotal").textContent=fmt(floorArea);
-  $("floorDetail").textContent=t.tileArea+": "+fmt(floorTileArea)+" "+t.sqm+" | "+t.withWaste+": "+fmt(floorWithWaste);
-  $("wallDetail").textContent=t.tileArea+": "+fmt(wallTileArea)+" "+t.sqm+" | "+t.withWaste+": "+fmt(wallWithWaste);
-  $("output").classList.remove("hidden");
-}
-
-function showError(message){
-  $("message").textContent=message;
-  $("message").className="notice error";
-}
-
-$("langBtn").addEventListener("click",()=>{lang=lang==="ar"?"en":"ar";applyLanguage();});
-$("addRoom").addEventListener("click",()=>addRoom());
-$("calculate").addEventListener("click",calculate);
-$("reset").addEventListener("click",()=>{
-  $("floorL").value="50";$("floorW").value="50";$("wallL").value="30";$("wallW").value="60";
-  $("floorWaste").value="10";$("wallWaste").value="10";
-  $("rooms").replaceChildren();addRoom("9","17","0");
-  $("message").classList.add("hidden");$("output").classList.add("hidden");
-});
+let lang="ar";const $=id=>document.getElementById(id),v=id=>Number($(id).value),fmt=x=>new Intl.NumberFormat(lang==="ar"?"ar":"en-US",{maximumFractionDigits:2}).format(x);
+function fail(id,msg){$(id).textContent=msg;$(id).classList.remove("hidden")}
+function hide(err,out){$(err).classList.add("hidden");$(out).classList.add("hidden")}
+function show(id,items){$(id).innerHTML=items.map(([a,b,c=""])=>`<div class="card"><span>${a}</span><strong>${b}</strong>${c?`<small>${c}</small>`:""}</div>`).join("");$(id).classList.remove("hidden")}
+function positive(ids){return ids.every(id=>$(id).value.trim()!==""&&Number.isFinite(v(id))&&v(id)>0)}
+function pct(id){return $(id).value.trim()!==""&&Number.isFinite(v(id))&&v(id)>=0&&v(id)<=100}
+function calculateTiles(){
+hide("tileErr","tileOut");let t=words[lang];if(!positive(["fL","fW","wL","wW"])||!pct("fwaste")||!pct("wwaste")){fail("tileErr",t.err);return}
+let fa=0,wa=0,op=0,rs=[...document.querySelectorAll("#rooms .room")];if(!rs.length){fail("tileErr",t.err);return}
+for(let r of rs){let a=["floor","wall","opening"].map(k=>{let x=r.querySelector(`[data-k="${k}"]`).value.trim();return x===""?NaN:Number(x)});if(a.some(x=>!Number.isFinite(x)||x<0)){fail("tileErr",t.err);return}if(a[2]>a[1]){fail("tileErr",t.openingErr);return}fa+=a[0];wa+=a[1];op+=a[2]}
+let net=wa-op,fw=fa*(1+v("fwaste")/100),ww=net*(1+v("wwaste")/100),ft=v("fL")*v("fW")/10000,wt=v("wL")*v("wW")/10000,fc=Math.ceil(fw/ft),wc=Math.ceil(ww/wt);
+if(![fc,wc,fw,ww].every(Number.isFinite)||Math.max(fc,wc)>Number.MAX_SAFE_INTEGER){fail("tileErr",t.big);return}
+show("tileOut",[[t.floorTiles,fmt(fc),`${t.tileArea}: ${fmt(ft)} ${t.m2} | ${t.afterWaste}: ${fmt(fw)} ${t.m2}`],[t.wallTiles,fmt(wc),`${t.tileArea}: ${fmt(wt)} ${t.m2} | ${t.afterWaste}: ${fmt(ww)} ${t.m2}`],[t.netWall,fmt(net)+" "+t.m2],[t.floor,fmt(fa)+" "+t.m2]])}
+function calculateConcrete(){hide("concreteErr","concreteOut");let t=words[lang];if(!positive(["cl","cw","cd"])||!pct("ce")){fail("concreteErr",t.err);return}
+let wet=v("cl")*v("cw")*v("cd")*(1+v("ce")/100),dry=wet*1.54,cement=dry/7,sand=dry*2/7,agg=dry*4/7,bags=cement/.0347;
+if(![wet,dry,cement,sand,agg,bags].every(Number.isFinite)||bags>Number.MAX_SAFE_INTEGER){fail("concreteErr",t.big);return}
+show("concreteOut",[[t.wet,fmt(wet)+" "+t.m3],[t.bags,fmt(bags),t.approx],[t.cement,fmt(cement)+" "+t.m3],[t.sand,fmt(sand)+" "+t.m3],[t.aggregate,fmt(agg)+" "+t.m3],[t.dry,fmt(dry)+" "+t.m3]])}
+function calculateBlocks(){hide("blockErr","blockOut");let t=words[lang];if(!positive(["ba","bl","bh"])||!pct("be")){fail("blockErr",t.err);return}
+let face=v("bl")*v("bh")/10000,count=Math.ceil(v("ba")*(1+v("be")/100)/face);if(!Number.isFinite(count)||count>Number.MAX_SAFE_INTEGER){fail("blockErr",t.big);return}
+show("blockOut",[[t.blockCount,fmt(count)],[t.face,fmt(face)+" "+t.m2],[t.afterWaste,fmt(v("ba")*(1+v("be")/100))+" "+t.m2]])}
+function calculatePaint(){hide("paintErr","paintOut");let t=words[lang];if(!positive(["pa","pc"])||!pct("pe")){fail("paintErr",t.err);return}
+let coats=v("pn");if(!Number.isInteger(coats)||coats<1||coats>20){fail("paintErr",t.err);return}
+let base=v("pa")*coats/v("pc"),total=base*(1+v("pe")/100);if(!Number.isFinite(total)){fail("paintErr",t.big);return}
+show("paintOut",[[t.litres,fmt(total)+" L",t.approx],[t.before,fmt(base)+" L"],[t.coats,fmt(coats)]])}
+function addRoom(){let d=document.createElement("div");d.className="grid room";[["floor","floor"],["wall","wall"],["opening","opening"]].forEach(([k,label])=>{let f=document.createElement("div");f.className="field";let l=document.createElement("label");l.textContent=words[lang][label];let i=document.createElement("input");i.type="number";i.min="0";i.value="0";i.setAttribute("data-k",k);f.append(l,i);d.append(f)});$("rooms").append(d)}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tool").forEach(s=>s.classList.toggle("active",s.id===b.dataset.id));document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b))}));
+$("language").onclick=()=>{lang=lang==="ar"?"en":"ar";document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=words[lang][e.dataset.t]);
+const labelMap={fL:"fL",fW:"fW",wL:"wL",wW:"wW",fwaste:"fwaste",wwaste:"wwaste",cl:"length",cw:"width",cd:"depth",ce:"extra",ba:"netArea",bl:"blockL",bh:"blockH",be:"blockWaste",pa:"paintArea",pc:"coverage",pn:"coats",pe:"paintWaste"};
+Object.entries(labelMap).forEach(([id,key])=>{const el=$(id);if(el&&el.parentElement.querySelector("label"))el.parentElement.querySelector("label").textContent=words[lang][key]});
+$("language").textContent=lang==="ar"?"English":"العربية";document.querySelectorAll("#rooms .room").forEach(r=>r.querySelectorAll("label").forEach((l,i)=>l.textContent=words[lang][["floor","wall","opening"][i]]));document.querySelectorAll(".error,.results").forEach(e=>e.classList.add("hidden"))};
+$("addRoom").onclick=addRoom;$("tileCalc").onclick=calculateTiles;$("concreteCalc").onclick=calculateConcrete;$("blockCalc").onclick=calculateBlocks;$("paintCalc").onclick=calculatePaint;
+$("tileReset").onclick=()=>{Object.entries({fL:50,fW:50,wL:30,wW:60,fwaste:10,wwaste:10}).forEach(([k,x])=>$(k).value=x);$("rooms").innerHTML='<div class="grid room"><div class="field"><label data-t="floor"></label><input data-k="floor" type="number" min="0" value="9"></div><div class="field"><label data-t="wall"></label><input data-k="wall" type="number" min="0" value="17"></div><div class="field"><label data-t="opening"></label><input data-k="opening" type="number" min="0" value="0"></div></div>';document.querySelectorAll("#rooms label").forEach((l,i)=>l.textContent=words[lang][["floor","wall","opening"][i]]);hide("tileErr","tileOut")};
+function reset(ids,vals,err,out){Object.entries(vals).forEach(([k,x])=>$(k).value=x);hide(err,out)}
+$("concreteReset").onclick=()=>reset(0,{cl:4,cw:3,cd:.1,ce:5},"concreteErr","concreteOut");
+$("blockReset").onclick=()=>reset(0,{ba:20,bl:40,bh:20,be:5},"blockErr","blockOut");
+$("paintReset").onclick=()=>reset(0,{pa:50,pc:10,pn:2,pe:10},"paintErr","paintOut");
 $("year").textContent=new Date().getFullYear();
-applyLanguage();
-</script>
-</body>
-</html>
+</script></body></html>

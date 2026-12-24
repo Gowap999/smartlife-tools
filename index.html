@@ -1,17 +1,29 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="SmartLife Tools: حاسبات مجانية للسيراميك والخرسانة والبلوك والدهانات">
-<meta name="theme-color" content="#142b4a"><title>SmartLife Tools</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="حاسبات مجانية وسهلة للبناء والتشطيب: احسب عدد بلاط السيراميك والبلوك وكميات الخرسانة والدهانات بسرعة من هاتفك.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#142b4a">
+<link rel="canonical" href="https://gowap999.github.io/smartlife-tools/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="SmartLife Tools | حاسبات البناء والتشطيب المجانية">
+<meta property="og:description" content="احسب كميات السيراميك والخرسانة والبلوك والدهانات مجاناً وبسهولة من هاتفك.">
+<meta property="og:url" content="https://gowap999.github.io/smartlife-tools/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SmartLife Tools | حاسبات البناء والتشطيب">
+<meta name="twitter:description" content="حاسبات مجانية للسيراميك والخرسانة والبلوك والدهانات.">
+<title>حاسبات البناء والتشطيب مجاناً | SmartLife Tools</title>
 <style>
 :root{--navy:#142b4a;--blue:#1769d2;--bg:#f3f6fb;--ink:#182337;--line:#dce4ee;--muted:#65748a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;line-height:1.6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;line-height:1.7}button,input{font:inherit}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #f0ad32;outline-offset:2px}.skip-link{position:absolute;top:-60px;right:12px;background:#fff;color:var(--navy);padding:8px 12px;z-index:10}.skip-link:focus{top:8px}
 header{background:var(--navy);color:white;text-align:center;padding:22px 12px}header h1{margin:0;font-size:30px}header p{margin:5px 0;color:#d9e5f4}
 nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;background:white;padding:12px;border-bottom:1px solid var(--line)}
 button{border:0;border-radius:9px;padding:11px 14px;background:var(--blue);color:white;font-size:15px;font-weight:bold;cursor:pointer}
 button.secondary{background:#e8eef7;color:var(--navy)}button.active{background:var(--navy);color:white}
-main{max-width:850px;margin:20px auto;padding:0 13px 30px}.intro,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:15px}
+main{max-width:900px;margin:20px auto;padding:0 13px 30px}.intro,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:15px}
 .intro{background:#e5efff;border:0;text-align:center}h2{font-size:21px;color:var(--navy);margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-weight:bold;margin-bottom:5px}
 input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px}
@@ -19,10 +31,11 @@ input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font-si
 .card{background:#f6f9fd;border:1px solid var(--line);border-radius:10px;padding:13px;overflow-wrap:anywhere}.card strong{display:block;color:var(--navy);font-size:23px;margin-top:4px}.card small,.hint{color:var(--muted);font-size:13px}
 .tool{display:none}.tool.active{display:block}.error{background:#fff0f0;color:#9b1c28;padding:10px;border-radius:8px;margin-top:10px}.hidden{display:none!important}
 .warning{background:#fff8e7;border-right:4px solid #e2a52c;padding:11px;border-radius:7px;font-size:13px;color:#624b19;margin-top:12px}
-footer{text-align:center;color:var(--muted);padding:18px}
-@media(max-width:560px){.grid,.results{grid-template-columns:1fr}nav button{flex:1 1 40%}}
+.info-section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}.info-section h2{margin-bottom:8px}.info-section h3{font-size:17px;color:var(--navy);margin:14px 0 4px}.info-section p,.info-section li{font-size:15px}.info-section ul{padding-right:22px}.faq-item{border-top:1px solid var(--line);padding:10px 0}.faq-item:first-of-type{border-top:0}.faq-item h3{margin:0 0 4px}.faq-item p{margin:0;color:var(--muted)}footer{text-align:center;color:var(--muted);padding:18px;max-width:900px;margin:auto}footer a{color:var(--blue)}
+@media(max-width:560px){.grid,.results{grid-template-columns:1fr}nav button{flex:1 1 40%}header h1{font-size:27px}.info-section{padding:14px}}
 </style></head>
 <body>
+<a class="skip-link" href="#main-content" data-t="skip">تجاوز إلى المحتوى</a>
 <header><h1>SmartLife Tools</h1><p data-t="tagline">أدوات ذكية تجعل حياتك أسهل</p></header>
 <nav>
 <button id="language" class="secondary">English</button>
@@ -31,7 +44,7 @@ footer{text-align:center;color:var(--muted);padding:18px}
 <button class="tab" data-id="blocks" data-t="blocksTab">حاسبة البلوك</button>
 <button class="tab" data-id="paint" data-t="paintTab">حاسبة الدهانات</button>
 </nav>
-<main>
+<main id="main-content">
 <div class="intro"><h2 data-t="welcome">أدوات البناء والتشطيب</h2><p data-t="intro">حسابات تقديرية تساعدك على تخطيط الكميات قبل الشراء.</p></div>
 
 <section id="tiles" class="tool active">
@@ -82,12 +95,54 @@ footer{text-align:center;color:var(--muted);padding:18px}
 <div class="actions"><button id="paintCalc" data-t="calculate">احسب</button><button id="paintReset" class="secondary" data-t="reset">إعادة ضبط</button></div>
 <div id="paintErr" class="error hidden"></div><div id="paintOut" class="results hidden"></div>
 <p class="hint" data-t="paintNote">التغطية الفعلية تختلف حسب نوع الدهان وخشونة السطح وطريقة التطبيق. استخدم بيانات العبوة عند توفرها.</p></div></section>
-</main><footer>SmartLife Tools © <span id="year"></span></footer>
+
+<section class="info-section" aria-labelledby="how-title">
+<h2 id="how-title" data-t="howTitle">كيف تستخدم حاسبات SmartLife Tools؟</h2>
+<ol>
+<li data-t="how1">اختر الحاسبة المناسبة: السيراميك أو الخرسانة أو البلوك أو الدهانات.</li>
+<li data-t="how2">أدخل القياسات بوحداتها الموضحة بجانب كل خانة، وتأكد من إدخال الأرقام بصورة صحيحة.</li>
+<li data-t="how3">اضغط «احسب» لمشاهدة الكمية التقديرية، ثم راجع النتيجة قبل الشراء.</li>
+</ol>
+<p class="hint" data-t="privacyNote">تُجرى العمليات الحسابية داخل متصفحك؛ لا تحتاج الحاسبات إلى إنشاء حساب أو إدخال بيانات شخصية.</p>
+</section>
+
+<section class="info-section" aria-labelledby="faq-title">
+<h2 id="faq-title" data-t="faqTitle">الأسئلة الشائعة</h2>
+<div class="faq-item"><h3 data-t="faq1q">هل استخدام الحاسبات مجاني؟</h3><p data-t="faq1a">نعم، الحاسبات المتاحة في الموقع مجانية للاستخدام.</p></div>
+<div class="faq-item"><h3 data-t="faq2q">هل النتائج نهائية ودقيقة لكل موقع؟</h3><p data-t="faq2a">النتائج تقديرية وتعتمد على القياسات والمدخلات. قد تختلف الكميات الفعلية بسبب القص والهدر وطبيعة المواد وطريقة التنفيذ.</p></div>
+<div class="faq-item"><h3 data-t="faq3q">هل حاسبة الخرسانة بديل عن المهندس؟</h3><p data-t="faq3a">لا. تقدير الخلطة للاسترشاد فقط، ولا يُستخدم لتصميم العناصر الإنشائية أو تحديد مقاومة الخرسانة.</p></div>
+<div class="faq-item"><h3 data-t="faq4q">هل يمكن استخدام الموقع من الهاتف؟</h3><p data-t="faq4a">نعم، صُمم الموقع ليعمل على الهواتف والأجهزة اللوحية والحواسيب.</p></div>
+</section>
+</main><footer><p>SmartLife Tools © <span id="year"></span></p><p data-t="footerNote">أدوات مجانية للتقدير والتخطيط. تحقق من القياسات والمواصفات قبل الشراء أو التنفيذ.</p></footer>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "SmartLife Tools",
+  "url": "https://gowap999.github.io/smartlife-tools/",
+  "description": "Free calculators for tile quantities, concrete materials, concrete blocks and paint estimates.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Any",
+  "inLanguage": ["ar", "en"],
+  "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"هل استخدام الحاسبات مجاني؟","acceptedAnswer":{"@type":"Answer","text":"نعم، الحاسبات المتاحة في الموقع مجانية للاستخدام."}},
+    {"@type":"Question","name":"هل النتائج نهائية ودقيقة لكل موقع؟","acceptedAnswer":{"@type":"Answer","text":"النتائج تقديرية وتعتمد على القياسات والمدخلات وقد تختلف الكميات الفعلية."}},
+    {"@type":"Question","name":"هل حاسبة الخرسانة بديل عن المهندس؟","acceptedAnswer":{"@type":"Answer","text":"لا. تقدير الخلطة للاسترشاد فقط ولا يستخدم لتصميم العناصر الإنشائية."}}
+  ]
+}
+</script>
 <script>
 "use strict";
 const words={
-ar:{tagline:"أدوات ذكية تجعل حياتك أسهل",tilesTab:"حاسبة السيراميك",concreteTab:"حاسبة الخرسانة",blocksTab:"حاسبة البلوك",paintTab:"حاسبة الدهانات",welcome:"أدوات البناء والتشطيب",intro:"حسابات تقديرية تساعدك على تخطيط الكميات قبل الشراء.",tileSize:"أبعاد البلاط",fL:"طول بلاطة الأرضية (سم)",fW:"عرض بلاطة الأرضية (سم)",wL:"طول بلاطة الحائط (سم)",wW:"عرض بلاطة الحائط (سم)",roomArea:"مساحات الغرف",floor:"مساحة الأرضية (م²)",wall:"مساحة الحوائط الإجمالية (م²)",opening:"مساحة الفتحات المراد خصمها (م²)",addRoom:"+ إضافة غرفة",fwaste:"هدر الأرضيات (%)",wwaste:"هدر الحوائط (%)",calculate:"احسب",reset:"إعادة ضبط",tileNote:"يتم تقريب عدد البلاطات للأعلى. لا يشمل الحساب اختلافات القص أو اتجاه التركيب.",concreteTitle:"حاسبة مكونات الخرسانة",concreteIntro:"تقدير لخلطة حجمية اسمية 1:2:4 (أسمنت:رمل:حصى).",length:"الطول (متر)",width:"العرض (متر)",depth:"السُمك/الارتفاع (متر)",extra:"زيادة احتياطية (%)",concreteWarning:"هذه أرقام تقريبية للتخطيط وليست تصميماً إنشائياً. لا تعتمد عليها لتحديد خلطة العناصر الحاملة؛ يجب الرجوع إلى مهندس مختص والمواصفات المحلية.",blocksTitle:"حاسبة عدد البلوك",netArea:"مساحة الجدار الصافية (م²)",blockL:"طول البلوك (سم)",blockH:"ارتفاع البلوك (سم)",blockWaste:"هدر/كسر (%)",blockNote:"أدخل المساحة بعد خصم الفتحات. لا يشمل الحساب مونة البناء أو الأعمدة أو تفاصيل الربط والقص.",paintTitle:"حاسبة كمية الدهان",paintArea:"المساحة المراد دهانها (م²)",coverage:"تغطية اللتر (م² لكل وجه)",coats:"عدد الأوجه",paintWaste:"زيادة احتياطية (%)",paintNote:"التغطية الفعلية تختلف حسب نوع الدهان وخشونة السطح وطريقة التطبيق. استخدم بيانات العبوة عند توفرها.",err:"راجع القيم المدخلة؛ يجب أن تكون الأرقام موجبة أو صفراً حيث يسمح، والنسب بين 0 و100.",openingErr:"مساحة الفتحات لا يمكن أن تتجاوز مساحة الحوائط.",big:"القيم المدخلة كبيرة جداً.",floorTiles:"بلاط الأرضيات المطلوب",wallTiles:"بلاط الحوائط المطلوب",netWall:"مساحة الحوائط الصافية",tileArea:"مساحة البلاطة",afterWaste:"المساحة بعد الهدر",m2:"م²",m3:"م³",coats:"عدد الأوجه",wet:"حجم الخرسانة",bags:"أكياس أسمنت 50 كجم تقريباً",cement:"حجم الأسمنت",sand:"حجم الرمل",aggregate:"حجم الحصى",dry:"الحجم الجاف التقديري",blockCount:"عدد وحدات البلوك",face:"مساحة وجه البلوك",litres:"كمية الدهان",before:"الكمية قبل الاحتياط",approx:"تقريباً"},
-en:{tagline:"Smart tools to make your life easier",tilesTab:"Tile calculator",concreteTab:"Concrete calculator",blocksTab:"Block calculator",paintTab:"Paint calculator",welcome:"Building and finishing tools",intro:"Practical estimates to help plan quantities before buying.",tileSize:"Tile dimensions",fL:"Floor tile length (cm)",fW:"Floor tile width (cm)",wL:"Wall tile length (cm)",wW:"Wall tile width (cm)",roomArea:"Room areas",floor:"Floor area (m²)",wall:"Gross wall area (m²)",opening:"Openings to deduct (m²)",addRoom:"+ Add room",fwaste:"Floor waste (%)",wwaste:"Wall waste (%)",calculate:"Calculate",reset:"Reset",tileNote:"Tile quantities are rounded up. Cutting patterns and laying direction are not included.",concreteTitle:"Concrete material estimate",concreteIntro:"Estimate for a nominal 1:2:4 volume mix (cement:sand:aggregate).",length:"Length (m)",width:"Width (m)",depth:"Thickness/height (m)",extra:"Extra allowance (%)",concreteWarning:"Planning estimate only, not structural design. Do not use it to specify load-bearing concrete; consult a qualified engineer and local specifications.",blocksTitle:"Block quantity calculator",netArea:"Net wall area (m²)",blockL:"Block length (cm)",blockH:"Block height (cm)",blockWaste:"Breakage allowance (%)",blockNote:"Enter area after deducting openings. Mortar, columns, bonds and detailed cutting are excluded.",paintTitle:"Paint quantity calculator",paintArea:"Area to paint (m²)",coverage:"Coverage per litre (m² per coat)",coats:"Number of coats",paintWaste:"Extra allowance (%)",paintNote:"Actual coverage varies by paint, surface and application. Use product-can data when available.",err:"Check the entered values. Required numbers must be positive; percentages must be 0–100.",openingErr:"Opening area cannot exceed gross wall area.",big:"Entered values are too large.",floorTiles:"Required floor tiles",wallTiles:"Required wall tiles",netWall:"Net wall area",tileArea:"Tile area",afterWaste:"Area including waste",m2:"m²",m3:"m³",coats:"Number of coats",wet:"Concrete volume",bags:"Approx. 50 kg cement bags",cement:"Cement volume",sand:"Sand volume",aggregate:"Aggregate volume",dry:"Estimated dry volume",blockCount:"Block units",face:"Block face area",litres:"Paint required",before:"Quantity before allowance",approx:"Approx."}
+ar:{tagline:"أدوات ذكية تجعل حياتك أسهل",skip:"تجاوز إلى المحتوى",howTitle:"كيف تستخدم حاسبات SmartLife Tools؟",how1:"اختر الحاسبة المناسبة: السيراميك أو الخرسانة أو البلوك أو الدهانات.",how2:"أدخل القياسات بوحداتها الموضحة بجانب كل خانة، وتأكد من إدخال الأرقام بصورة صحيحة.",how3:"اضغط «احسب» لمشاهدة الكمية التقديرية، ثم راجع النتيجة قبل الشراء.",privacyNote:"تُجرى العمليات الحسابية داخل متصفحك؛ لا تحتاج الحاسبات إلى إنشاء حساب أو إدخال بيانات شخصية.",faqTitle:"الأسئلة الشائعة",faq1q:"هل استخدام الحاسبات مجاني؟",faq1a:"نعم، الحاسبات المتاحة في الموقع مجانية للاستخدام.",faq2q:"هل النتائج نهائية ودقيقة لكل موقع؟",faq2a:"النتائج تقديرية وتعتمد على القياسات والمدخلات. قد تختلف الكميات الفعلية بسبب القص والهدر وطبيعة المواد وطريقة التنفيذ.",faq3q:"هل حاسبة الخرسانة بديل عن المهندس؟",faq3a:"لا. تقدير الخلطة للاسترشاد فقط، ولا يُستخدم لتصميم العناصر الإنشائية أو تحديد مقاومة الخرسانة.",faq4q:"هل يمكن استخدام الموقع من الهاتف؟",faq4a:"نعم، صُمم الموقع ليعمل على الهواتف والأجهزة اللوحية والحواسيب.",footerNote:"أدوات مجانية للتقدير والتخطيط. تحقق من القياسات والمواصفات قبل الشراء أو التنفيذ.",tilesTab:"حاسبة السيراميك",concreteTab:"حاسبة الخرسانة",blocksTab:"حاسبة البلوك",paintTab:"حاسبة الدهانات",welcome:"أدوات البناء والتشطيب",intro:"حسابات تقديرية تساعدك على تخطيط الكميات قبل الشراء.",tileSize:"أبعاد البلاط",fL:"طول بلاطة الأرضية (سم)",fW:"عرض بلاطة الأرضية (سم)",wL:"طول بلاطة الحائط (سم)",wW:"عرض بلاطة الحائط (سم)",roomArea:"مساحات الغرف",floor:"مساحة الأرضية (م²)",wall:"مساحة الحوائط الإجمالية (م²)",opening:"مساحة الفتحات المراد خصمها (م²)",addRoom:"+ إضافة غرفة",fwaste:"هدر الأرضيات (%)",wwaste:"هدر الحوائط (%)",calculate:"احسب",reset:"إعادة ضبط",tileNote:"يتم تقريب عدد البلاطات للأعلى. لا يشمل الحساب اختلافات القص أو اتجاه التركيب.",concreteTitle:"حاسبة مكونات الخرسانة",concreteIntro:"تقدير لخلطة حجمية اسمية 1:2:4 (أسمنت:رمل:حصى).",length:"الطول (متر)",width:"العرض (متر)",depth:"السُمك/الارتفاع (متر)",extra:"زيادة احتياطية (%)",concreteWarning:"هذه أرقام تقريبية للتخطيط وليست تصميماً إنشائياً. لا تعتمد عليها لتحديد خلطة العناصر الحاملة؛ يجب الرجوع إلى مهندس مختص والمواصفات المحلية.",blocksTitle:"حاسبة عدد البلوك",netArea:"مساحة الجدار الصافية (م²)",blockL:"طول البلوك (سم)",blockH:"ارتفاع البلوك (سم)",blockWaste:"هدر/كسر (%)",blockNote:"أدخل المساحة بعد خصم الفتحات. لا يشمل الحساب مونة البناء أو الأعمدة أو تفاصيل الربط والقص.",paintTitle:"حاسبة كمية الدهان",paintArea:"المساحة المراد دهانها (م²)",coverage:"تغطية اللتر (م² لكل وجه)",coats:"عدد الأوجه",paintWaste:"زيادة احتياطية (%)",paintNote:"التغطية الفعلية تختلف حسب نوع الدهان وخشونة السطح وطريقة التطبيق. استخدم بيانات العبوة عند توفرها.",err:"راجع القيم المدخلة؛ يجب أن تكون الأرقام موجبة أو صفراً حيث يسمح، والنسب بين 0 و100.",openingErr:"مساحة الفتحات لا يمكن أن تتجاوز مساحة الحوائط.",big:"القيم المدخلة كبيرة جداً.",floorTiles:"بلاط الأرضيات المطلوب",wallTiles:"بلاط الحوائط المطلوب",netWall:"مساحة الحوائط الصافية",tileArea:"مساحة البلاطة",afterWaste:"المساحة بعد الهدر",m2:"م²",m3:"م³",coats:"عدد الأوجه",wet:"حجم الخرسانة",bags:"أكياس أسمنت 50 كجم تقريباً",cement:"حجم الأسمنت",sand:"حجم الرمل",aggregate:"حجم الحصى",dry:"الحجم الجاف التقديري",blockCount:"عدد وحدات البلوك",face:"مساحة وجه البلوك",litres:"كمية الدهان",before:"الكمية قبل الاحتياط",approx:"تقريباً"},
+en:{tagline:"Smart tools to make your life easier",skip:"Skip to content",howTitle:"How to use SmartLife Tools calculators",how1:"Choose the calculator you need: tiles, concrete, blocks or paint.",how2:"Enter measurements using the units shown beside each field, and check your numbers.",how3:"Select Calculate to see the estimated quantity, then review the result before purchasing.",privacyNote:"Calculations run in your browser; no account or personal information is required.",faqTitle:"Frequently asked questions",faq1q:"Are the calculators free?",faq1a:"Yes. The calculators currently available on this website are free to use.",faq2q:"Are the results exact for every project?",faq2a:"Results are estimates based on your inputs. Actual quantities can vary due to cutting, waste, materials and installation methods.",faq3q:"Can the concrete calculator replace an engineer?",faq3a:"No. The mix estimate is for planning only and must not be used to design structural elements or specify concrete strength.",faq4q:"Can I use the website on a phone?",faq4a:"Yes. The website is designed for phones, tablets and computers.",footerNote:"Free tools for estimation and planning. Verify measurements and specifications before buying or building.",tilesTab:"Tile calculator",concreteTab:"Concrete calculator",blocksTab:"Block calculator",paintTab:"Paint calculator",welcome:"Building and finishing tools",intro:"Practical estimates to help plan quantities before buying.",tileSize:"Tile dimensions",fL:"Floor tile length (cm)",fW:"Floor tile width (cm)",wL:"Wall tile length (cm)",wW:"Wall tile width (cm)",roomArea:"Room areas",floor:"Floor area (m²)",wall:"Gross wall area (m²)",opening:"Openings to deduct (m²)",addRoom:"+ Add room",fwaste:"Floor waste (%)",wwaste:"Wall waste (%)",calculate:"Calculate",reset:"Reset",tileNote:"Tile quantities are rounded up. Cutting patterns and laying direction are not included.",concreteTitle:"Concrete material estimate",concreteIntro:"Estimate for a nominal 1:2:4 volume mix (cement:sand:aggregate).",length:"Length (m)",width:"Width (m)",depth:"Thickness/height (m)",extra:"Extra allowance (%)",concreteWarning:"Planning estimate only, not structural design. Do not use it to specify load-bearing concrete; consult a qualified engineer and local specifications.",blocksTitle:"Block quantity calculator",netArea:"Net wall area (m²)",blockL:"Block length (cm)",blockH:"Block height (cm)",blockWaste:"Breakage allowance (%)",blockNote:"Enter area after deducting openings. Mortar, columns, bonds and detailed cutting are excluded.",paintTitle:"Paint quantity calculator",paintArea:"Area to paint (m²)",coverage:"Coverage per litre (m² per coat)",coats:"Number of coats",paintWaste:"Extra allowance (%)",paintNote:"Actual coverage varies by paint, surface and application. Use product-can data when available.",err:"Check the entered values. Required numbers must be positive; percentages must be 0–100.",openingErr:"Opening area cannot exceed gross wall area.",big:"Entered values are too large.",floorTiles:"Required floor tiles",wallTiles:"Required wall tiles",netWall:"Net wall area",tileArea:"Tile area",afterWaste:"Area including waste",m2:"m²",m3:"m³",coats:"Number of coats",wet:"Concrete volume",bags:"Approx. 50 kg cement bags",cement:"Cement volume",sand:"Sand volume",aggregate:"Aggregate volume",dry:"Estimated dry volume",blockCount:"Block units",face:"Block face area",litres:"Paint required",before:"Quantity before allowance",approx:"Approx."}
 };
 let lang="ar";const $=id=>document.getElementById(id),v=id=>Number($(id).value),fmt=x=>new Intl.NumberFormat(lang==="ar"?"ar":"en-US",{maximumFractionDigits:2}).format(x);
 function fail(id,msg){$(id).textContent=msg;$(id).classList.remove("hidden")}
@@ -118,7 +173,7 @@ document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{doc
 $("language").onclick=()=>{lang=lang==="ar"?"en":"ar";document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.querySelectorAll("[data-t]").forEach(e=>e.textContent=words[lang][e.dataset.t]);
 const labelMap={fL:"fL",fW:"fW",wL:"wL",wW:"wW",fwaste:"fwaste",wwaste:"wwaste",cl:"length",cw:"width",cd:"depth",ce:"extra",ba:"netArea",bl:"blockL",bh:"blockH",be:"blockWaste",pa:"paintArea",pc:"coverage",pn:"coats",pe:"paintWaste"};
 Object.entries(labelMap).forEach(([id,key])=>{const el=$(id);if(el&&el.parentElement.querySelector("label"))el.parentElement.querySelector("label").textContent=words[lang][key]});
-$("language").textContent=lang==="ar"?"English":"العربية";document.querySelectorAll("#rooms .room").forEach(r=>r.querySelectorAll("label").forEach((l,i)=>l.textContent=words[lang][["floor","wall","opening"][i]]));document.querySelectorAll(".error,.results").forEach(e=>e.classList.add("hidden"))};
+$("language").textContent=lang==="ar"?"English":"العربية";document.title=lang==="ar"?"حاسبات البناء والتشطيب مجاناً | SmartLife Tools":"Free Building Calculators | SmartLife Tools";document.querySelector('meta[name="description"]').content=lang==="ar"?"حاسبات مجانية وسهلة للبناء والتشطيب: احسب عدد بلاط السيراميك والبلوك وكميات الخرسانة والدهانات بسرعة من هاتفك.":"Free, easy calculators for tile, concrete, block and paint quantities. Plan your building and finishing materials from your phone.";document.querySelectorAll("#rooms .room").forEach(r=>r.querySelectorAll("label").forEach((l,i)=>l.textContent=words[lang][["floor","wall","opening"][i]]));document.querySelectorAll(".error,.results").forEach(e=>e.classList.add("hidden"))};
 $("addRoom").onclick=addRoom;$("tileCalc").onclick=calculateTiles;$("concreteCalc").onclick=calculateConcrete;$("blockCalc").onclick=calculateBlocks;$("paintCalc").onclick=calculatePaint;
 $("tileReset").onclick=()=>{Object.entries({fL:50,fW:50,wL:30,wW:60,fwaste:10,wwaste:10}).forEach(([k,x])=>$(k).value=x);$("rooms").innerHTML='<div class="grid room"><div class="field"><label data-t="floor"></label><input data-k="floor" type="number" min="0" value="9"></div><div class="field"><label data-t="wall"></label><input data-k="wall" type="number" min="0" value="17"></div><div class="field"><label data-t="opening"></label><input data-k="opening" type="number" min="0" value="0"></div></div>';document.querySelectorAll("#rooms label").forEach((l,i)=>l.textContent=words[lang][["floor","wall","opening"][i]]);hide("tileErr","tileOut")};
 function reset(ids,vals,err,out){Object.entries(vals).forEach(([k,x])=>$(k).value=x);hide(err,out)}

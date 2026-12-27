@@ -11,6 +11,12 @@
 :root{--navy:#142b4a;--blue:#1769d2;--bg:#f3f6fb;--ink:#182337;--line:#dce4ee;--muted:#65748a;--red:#a51d2d;--green:#176b42}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;line-height:1.7}button,input,select{font:inherit}button{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #e8a52c;outline-offset:2px}button.secondary{background:#e8eef7;color:var(--navy)}button.active{background:var(--navy);color:#fff}
 header{background:var(--navy);color:white;text-align:center;padding:24px 12px}header h1{margin:0;font-size:30px}header p{margin:5px 0;color:#d9e5f4}nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;background:#fff;padding:12px;border-bottom:1px solid var(--line)}nav button{flex:0 1 auto}main{max-width:920px;margin:20px auto;padding:0 13px 30px}.intro,.panel,.info{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;margin-bottom:15px}.intro{background:#e5efff;border:0;text-align:center}h2{font-size:21px;color:var(--navy);margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-weight:700;margin-bottom:5px}input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:#fff;color:var(--ink)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.card{background:#f6f9fd;border:1px solid var(--line);border-radius:11px;padding:13px;overflow-wrap:anywhere}.card strong{display:block;color:var(--navy);font-size:22px;margin-top:4px}.hint,small{color:var(--muted);font-size:13px}.tool{display:none}.tool.active{display:block}.error{background:#fff0f0;color:var(--red);padding:10px;border-radius:8px;margin-top:10px}.hidden{display:none!important}.warning{background:#fff8e7;border-right:4px solid #e2a52c;padding:11px;border-radius:7px;font-size:13px;color:#624b19;margin-top:12px}.estimate-stage{display:grid;grid-template-columns:2fr 1fr;gap:8px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}.estimate-stage label{display:block;font-size:14px;font-weight:700;margin-bottom:4px}.line-item{display:grid;grid-template-columns:2fr 1fr 1.3fr 1.3fr;gap:8px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}.line-item label{font-size:13px;font-weight:700;display:block;margin-bottom:4px}.line-total{font-weight:700;color:var(--navy);padding:10px 4px}.total-box{background:#e8f2ff;border:1px solid #c9ddf7;border-radius:12px;padding:16px;margin-top:14px}.total-box strong{font-size:26px;color:var(--navy)}.info h3{font-size:17px;color:var(--navy);margin:12px 0 4px}.info p{margin:4px 0}.faq{border-top:1px solid var(--line);padding:10px 0}.faq:first-of-type{border:0}footer{text-align:center;color:var(--muted);padding:18px;max-width:920px;margin:auto}
+
+.ra-part{border:1px solid var(--line);border-radius:10px;padding:11px;margin:9px 0;background:#f8faff}
+.ra-part-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-weight:700;color:var(--navy)}
+.ra-part-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ra-part-fields label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.ra-part button.remove-part{background:#fff0f0;color:#9b1c2c;padding:7px 10px}
 @media(max-width:600px){.grid,.results{grid-template-columns:1fr}.line-item{grid-template-columns:1fr 1fr}.line-item .item-name{grid-column:1/-1}.line-total{grid-column:1/-1;padding:2px 4px}nav button{flex:1 1 42%}header h1{font-size:27px}}
 @media print{header,nav,.actions,.intro{display:none!important}body{background:#fff}.tool{display:none!important}body:not(.print-home) #budget{display:block!important}body.print-home #homeEstimate{display:block!important}.panel{border:0}}
 </style>
@@ -25,19 +31,35 @@ header{background:var(--navy);color:white;text-align:center;padding:24px 12px}he
 
 <section id="roomArea" class="tool">
 <div class="panel">
-<h2>حاسبة مساحة الغرفة والحوائط</h2>
-<p>أدخل قياسات الغرفة بالمتر فقط. ستعرف مساحة الأرضية ومساحة الحوائط بسهولة، دون الحاجة إلى أي خبرة هندسية.</p>
-<div class="grid">
-<div class="field"><label for="raLength">طول الغرفة (متر)</label><input id="raLength" type="number" min="0.01" step="any" inputmode="decimal" placeholder="مثال: 4"></div>
-<div class="field"><label for="raWidth">عرض الغرفة (متر)</label><input id="raWidth" type="number" min="0.01" step="any" inputmode="decimal" placeholder="مثال: 3"></div>
-<div class="field"><label for="raHeight">ارتفاع الحائط (متر)</label><input id="raHeight" type="number" min="0.01" step="any" inputmode="decimal" placeholder="مثال: 3"></div>
-<div class="field"><label for="raOpenings">مجموع مساحة الأبواب والشبابيك (م²) – اختياري</label><input id="raOpenings" type="number" min="0" step="any" inputmode="decimal" value="0"></div>
+<h2>حاسبة مساحة الغرفة والحوائط – جميع الأشكال</h2>
+<p>سواء كانت الغرفة مربعة أو مستطيلة أو على شكل حرف L أو T أو أي شكل غير منتظم، قسّم الأرضية إلى أجزاء بسيطة وأدخل قياسات كل جزء.</p>
+
+<div class="info" style="margin:10px 0">
+<strong>طريقة سهلة:</strong>
+<p>1. قسّم شكل الأرضية إلى مستطيلات أو مثلثات أو أشباه منحرف.</p>
+<p>2. أدخل قياسات كل جزء، ثم أضف الجزء التالي.</p>
+<p>3. قِس أطوال جميع الحوائط الخارجية واجمعها، ثم أدخل مجموعها في خانة المحيط.</p>
 </div>
-<div class="hint">طريقة القياس: قِس الطول والعرض من داخل الغرفة، وقِس ارتفاع الحائط من الأرض إلى السقف. أدخل مساحة الأبواب والشبابيك إذا أردت خصمها من الحوائط.</div>
+
+<h3 style="color:var(--navy)">أجزاء مساحة الأرضية</h3>
+<div id="raParts"></div>
+<div class="actions">
+<button type="button" id="raAddRect" class="secondary">+ إضافة مستطيل</button>
+<button type="button" id="raAddTriangle" class="secondary">+ إضافة مثلث</button>
+<button type="button" id="raAddTrap" class="secondary">+ إضافة شبه منحرف</button>
+</div>
+<div class="hint">المستطيل: الطول × العرض. المثلث: القاعدة × الارتفاع العمودي ÷ 2. شبه المنحرف: (مجموع القاعدتين × الارتفاع العمودي) ÷ 2.</div>
+
+<div class="grid" style="margin-top:15px">
+<div class="field"><label for="raPerimeter">مجموع أطوال الحوائط / محيط الغرفة (متر)</label><input id="raPerimeter" type="number" min="0.01" step="any" inputmode="decimal" placeholder="مثال: 16"></div>
+<div class="field"><label for="raHeight">ارتفاع الحائط (متر)</label><input id="raHeight" type="number" min="0.01" step="any" inputmode="decimal" placeholder="مثال: 3"></div>
+<div class="field"><label for="raOpenings">مجموع مساحة الأبواب والشبابيك (م²)</label><input id="raOpenings" type="number" min="0" step="any" inputmode="decimal" value="0"></div>
+</div>
+<div class="hint">إذا كانت الحوائط بارتفاعات مختلفة، فهذه النسخة تفترض ارتفاعاً واحداً. يمكن خصم مساحة الأبواب والشبابيك مجتمعة.</div>
 <div class="actions"><button id="roomAreaCalc">احسب المساحة</button><button class="secondary" id="roomAreaReset">إعادة ضبط</button></div>
 <div id="roomAreaErr" class="error hidden" role="alert"></div>
 <div id="roomAreaOut" class="results hidden" aria-live="polite"></div>
-<div class="warning">مساحة الحوائط هنا هي مجموع الحوائط الأربعة لغرفة مستطيلة أو مربعة. لا تشمل السقف. النتيجة تقديرية، ويُفضّل مراجعة القياسات قبل شراء المواد.</div>
+<div class="warning">للغرف غير المنتظمة، دقة مساحة الأرضية تعتمد على تقسيمها الصحيح وقياس الارتفاع العمودي للمثلث أو شبه المنحرف. مساحة الحوائط = مجموع أطوال الحوائط × ارتفاعها، ولا تشمل السقف. راجع القياسات قبل شراء المواد.</div>
 </div>
 </section>
 
@@ -101,25 +123,57 @@ const err=(id,msg)=>show(id,msg);
 const valid=(id,min=0,max=Infinity)=>{const x=number(id);return Number.isFinite(x)&&x>=min&&x<=max};
 function resultCards(id,items){show(id,items.map(([k,v])=>`<div class="card">${k}<strong>${v}</strong></div>`).join(''));}
 
+let raPartCounter=0;
+function addRoomPart(type='rect'){
+ const id=++raPartCounter, wrap=document.createElement('div');
+ wrap.className='ra-part';wrap.dataset.type=type;wrap.dataset.partId=String(id);
+ const configs={
+  rect:{title:'مستطيل',a:'الطول (متر)',b:'العرض (متر)',phA:'مثال: 4',phB:'مثال: 3'},
+  tri:{title:'مثلث',a:'طول القاعدة (متر)',b:'الارتفاع العمودي (متر)',phA:'مثال: 3',phB:'مثال: 2'},
+  trap:{title:'شبه منحرف',a:'طول القاعدة الأولى (متر)',b:'طول القاعدة الثانية (متر)',c:'الارتفاع العمودي (متر)',phA:'مثال: 4',phB:'مثال: 2',phC:'مثال: 3'}
+ };
+ const c=configs[type];
+ wrap.innerHTML=`<div class="ra-part-head"><span>الجزء ${id}: ${c.title}</span><button type="button" class="remove-part">حذف الجزء</button></div>
+ <div class="ra-part-fields">
+ <div><label for="raPart${id}a">${c.a}</label><input id="raPart${id}a" class="ra-dim-a" type="number" min="0.000001" step="any" inputmode="decimal" placeholder="${c.phA}"></div>
+ <div><label for="raPart${id}b">${c.b}</label><input id="raPart${id}b" class="ra-dim-b" type="number" min="0.000001" step="any" inputmode="decimal" placeholder="${c.phB}"></div>
+ ${type==='trap'?`<div><label for="raPart${id}c">${c.c}</label><input id="raPart${id}c" class="ra-dim-c" type="number" min="0.000001" step="any" inputmode="decimal" placeholder="${c.phC}"></div>`:''}
+ </div>`;
+ wrap.querySelector('.remove-part').addEventListener('click',()=>{wrap.remove();renumberRoomParts();});
+ $('raParts').appendChild(wrap);renumberRoomParts();
+}
+function renumberRoomParts(){
+ [...$('raParts').children].forEach((el,i)=>{const title=el.querySelector('.ra-part-head span');const type=el.dataset.type;const names={rect:'مستطيل',tri:'مثلث',trap:'شبه منحرف'};title.textContent=`الجزء ${i+1}: ${names[type]}`;});
+}
 function calcRoomArea(){
-hide('roomAreaErr','roomAreaOut');
-if(!['raLength','raWidth','raHeight'].every(x=>valid(x,0.000001))||!valid('raOpenings',0)){
-err('roomAreaErr','أدخل الطول والعرض والارتفاع بالمتر بأرقام أكبر من صفر، وتأكد من مساحة الفتحات.');
-return;
+ hide('roomAreaErr','roomAreaOut');
+ const parts=[...$('raParts').children];
+ if(!parts.length){err('roomAreaErr','أضف جزءاً واحداً على الأقل لحساب مساحة الأرضية.');return;}
+ if(!valid('raPerimeter',0.000001)||!valid('raHeight',0.000001)||!valid('raOpenings',0)){err('roomAreaErr','أدخل محيط الغرفة وارتفاع الحائط بأرقام أكبر من صفر، وتأكد من مساحة الفتحات.');return;}
+ let floor=0;
+ for(const part of parts){
+  const a=Number(part.querySelector('.ra-dim-a')?.value),b=Number(part.querySelector('.ra-dim-b')?.value);
+  const c=part.querySelector('.ra-dim-c')?Number(part.querySelector('.ra-dim-c').value):null;
+  if(!Number.isFinite(a)||!Number.isFinite(b)||a<=0||b<=0||(part.dataset.type==='trap'&&(!Number.isFinite(c)||c<=0))){err('roomAreaErr','أكمل جميع قياسات أجزاء الأرضية بأرقام أكبر من صفر.');return;}
+  let area=0;
+  if(part.dataset.type==='rect')area=a*b;
+  else if(part.dataset.type==='tri')area=a*b/2;
+  else area=(a+b)*c/2;
+  if(!Number.isFinite(area)||area<=0){err('roomAreaErr','تعذر حساب أحد الأجزاء. راجع القياسات.');return;}
+  floor+=area;
+ }
+ const perimeter=number('raPerimeter'),height=number('raHeight'),openings=number('raOpenings');
+ const grossWalls=perimeter*height;
+ if(openings>grossWalls){err('roomAreaErr','مساحة الأبواب والشبابيك لا يمكن أن تكون أكبر من مساحة الحوائط كلها.');return;}
+ const netWalls=grossWalls-openings;
+ if(![floor,perimeter,grossWalls,netWalls].every(Number.isFinite)){err('roomAreaErr','الأرقام المدخلة كبيرة جداً ولا يمكن حسابها.');return;}
+ resultCards('roomAreaOut',[
+  ['مساحة أرضية الغرفة',fmt(floor)+' م²'],
+  ['محيط الغرفة',fmt(perimeter)+' متر'],
+  ['مساحة الحوائط قبل الخصم',fmt(grossWalls)+' م²'],
+  ['مساحة الحوائط بعد خصم الفتحات',fmt(netWalls)+' م²']
+ ]);
 }
-const length=number('raLength'),width=number('raWidth'),height=number('raHeight'),openings=number('raOpenings');
-const floor=length*width,perimeter=2*(length+width),grossWalls=perimeter*height;
-if(openings>grossWalls){err('roomAreaErr','مساحة الأبواب والشبابيك لا يمكن أن تكون أكبر من مساحة الحوائط كلها.');return;}
-const netWalls=grossWalls-openings;
-if(![floor,perimeter,grossWalls,netWalls].every(Number.isFinite)){err('roomAreaErr','الأرقام المدخلة كبيرة جداً ولا يمكن حسابها.');return;}
-resultCards('roomAreaOut',[
-['مساحة أرضية الغرفة',fmt(floor)+' م²'],
-['محيط الغرفة',fmt(perimeter)+' متر'],
-['مساحة الحوائط قبل الخصم',fmt(grossWalls)+' م²'],
-['مساحة الحوائط بعد خصم الفتحات',fmt(netWalls)+' م²']
-]);
-}
-
 function calcTiles(){hide('tileErr','tileOut');const ids=['fL','fW','wL','wW'];if(!ids.every(x=>valid(x,0.000001))||!valid('floorArea')||!valid('wallArea')||!valid('openArea')||!valid('tileWaste',0,100)){err('tileErr','راجع المدخلات: الأبعاد والمساحات يجب أن تكون صحيحة، والهدر بين 0 و100%.');return;}const floor=number('floorArea'),wall=number('wallArea'),open=number('openArea'),waste=number('tileWaste');if(open>wall){err('tileErr','مساحة الفتحات لا يمكن أن تتجاوز مساحة الحوائط.');return;}const fArea=number('fL')*number('fW')/10000,wArea=number('wL')*number('wW')/10000;const fCount=Math.ceil(floor*(1+waste/100)/fArea),wCount=Math.ceil((wall-open)*(1+waste/100)/wArea);if(!Number.isSafeInteger(fCount)||!Number.isSafeInteger(wCount)){err('tileErr','الأرقام المدخلة كبيرة جداً.');return;}resultCards('tileOut',[['بلاط الأرضيات',fmt(fCount)+' بلاطة'],['بلاط الحوائط',fmt(wCount)+' بلاطة'],['مساحة الحوائط الصافية',fmt(wall-open)+' م²'],['نسبة الهدر',fmt(waste)+'%']]);}
 function calcConcrete(){hide('concreteErr','concreteOut');if(!['cl','cw','cd'].every(x=>valid(x,0.000001))||!valid('ce',0,100)){err('concreteErr','أدخل أبعاداً موجبة ونسبة احتياط بين 0 و100%.');return;}const wet=number('cl')*number('cw')*number('cd')*(1+number('ce')/100),dry=wet*1.54,cement=dry/7,sand=dry*2/7,agg=dry*4/7,bags=cement/0.0347;if(![wet,dry,cement,sand,agg,bags].every(Number.isFinite)){err('concreteErr','تعذر الحساب بسبب كبر الأرقام.');return;}resultCards('concreteOut',[['حجم الخرسانة الرطب',fmt(wet)+' م³'],['أسمنت (أكياس 50 كجم تقريباً)',fmt(bags)],['حجم الأسمنت',fmt(cement)+' م³'],['حجم الرمل',fmt(sand)+' م³'],['حجم الحصى',fmt(agg)+' م³'],['الحجم الجاف التقديري',fmt(dry)+' م³']]);}
 function calcBlocks(){hide('blockErr','blockOut');if(!['ba','bl','bh'].every(x=>valid(x,0.000001))||!valid('be',0,100)){err('blockErr','راجع مساحة الجدار وأبعاد البلوك ونسبة الهدر.');return;}const face=number('bl')*number('bh')/10000,count=Math.ceil(number('ba')*(1+number('be')/100)/face);if(!Number.isSafeInteger(count)){err('blockErr','الأرقام المدخلة كبيرة جداً.');return;}resultCards('blockOut',[['عدد وحدات البلوك',fmt(count)],['مساحة وجه البلوك',fmt(face)+' م²'],['المساحة مع الهدر',fmt(number('ba')*(1+number('be')/100))+' م²']]);}
@@ -130,7 +184,16 @@ function resetHomeEstimate(){for(const id of ['heStructure','heWalls','heElectri
 function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function reset(ids,values,errId,outId){Object.entries(values).forEach(([k,v])=>$(k).value=v);hide(errId,outId);}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tool').forEach(s=>s.classList.toggle('active',s.id===b.dataset.id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));}));
-$('roomAreaCalc').addEventListener('click',calcRoomArea);$('roomAreaReset').addEventListener('click',()=>{reset([],{raLength:'',raWidth:'',raHeight:'',raOpenings:0},'roomAreaErr','roomAreaOut');});
+$('raAddRect').addEventListener('click',()=>addRoomPart('rect'));
+$('raAddTriangle').addEventListener('click',()=>addRoomPart('tri'));
+$('raAddTrap').addEventListener('click',()=>addRoomPart('trap'));
+$('roomAreaCalc').addEventListener('click',calcRoomArea);
+$('roomAreaReset').addEventListener('click',()=>{
+ $('raParts').innerHTML='';raPartCounter=0;addRoomPart('rect');
+ $('raPerimeter').value='';$('raHeight').value='';$('raOpenings').value=0;
+ hide('roomAreaErr','roomAreaOut');
+});
+addRoomPart('rect');
 $('tileCalc').addEventListener('click',calcTiles);$('concreteCalc').addEventListener('click',calcConcrete);$('blockCalc').addEventListener('click',calcBlocks);$('paintCalc').addEventListener('click',calcPaint);$('budgetCalc').addEventListener('click',calcBudget);
 $('tileReset').addEventListener('click',()=>{reset([],{},'tileErr','tileOut');Object.entries({fL:50,fW:50,wL:30,wW:60,floorArea:9,wallArea:17,openArea:0,tileWaste:0}).forEach(([k,v])=>$(k).value=v);});
 $('concreteReset').addEventListener('click',()=>reset([],{cl:4,cw:3,cd:0.1,ce:5},'concreteErr','concreteOut'));

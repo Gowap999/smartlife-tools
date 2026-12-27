@@ -10,18 +10,37 @@
 <style>
 :root{--navy:#142b4a;--blue:#1769d2;--bg:#f3f6fb;--ink:#182337;--line:#dce4ee;--muted:#65748a;--red:#a51d2d;--green:#176b42}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;line-height:1.7}button,input,select{font:inherit}button{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:#fff;font-weight:700;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #e8a52c;outline-offset:2px}button.secondary{background:#e8eef7;color:var(--navy)}button.active{background:var(--navy);color:#fff}
-header{background:var(--navy);color:white;text-align:center;padding:24px 12px}header h1{margin:0;font-size:30px}header p{margin:5px 0;color:#d9e5f4}nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;background:#fff;padding:12px;border-bottom:1px solid var(--line)}nav button{flex:0 1 auto}main{max-width:920px;margin:20px auto;padding:0 13px 30px}.intro,.panel,.info{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;margin-bottom:15px}.intro{background:#e5efff;border:0;text-align:center}h2{font-size:21px;color:var(--navy);margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-weight:700;margin-bottom:5px}input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:#fff;color:var(--ink)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.card{background:#f6f9fd;border:1px solid var(--line);border-radius:11px;padding:13px;overflow-wrap:anywhere}.card strong{display:block;color:var(--navy);font-size:22px;margin-top:4px}.hint,small{color:var(--muted);font-size:13px}.tool{display:none}.tool.active{display:block}.error{background:#fff0f0;color:var(--red);padding:10px;border-radius:8px;margin-top:10px}.hidden{display:none!important}.warning{background:#fff8e7;border-right:4px solid #e2a52c;padding:11px;border-radius:7px;font-size:13px;color:#624b19;margin-top:12px}.line-item{display:grid;grid-template-columns:2fr 1fr 1.3fr 1.3fr;gap:8px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}.line-item label{font-size:13px;font-weight:700;display:block;margin-bottom:4px}.line-total{font-weight:700;color:var(--navy);padding:10px 4px}.total-box{background:#e8f2ff;border:1px solid #c9ddf7;border-radius:12px;padding:16px;margin-top:14px}.total-box strong{font-size:26px;color:var(--navy)}.info h3{font-size:17px;color:var(--navy);margin:12px 0 4px}.info p{margin:4px 0}.faq{border-top:1px solid var(--line);padding:10px 0}.faq:first-of-type{border:0}footer{text-align:center;color:var(--muted);padding:18px;max-width:920px;margin:auto}
+header{background:var(--navy);color:white;text-align:center;padding:24px 12px}header h1{margin:0;font-size:30px}header p{margin:5px 0;color:#d9e5f4}nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;background:#fff;padding:12px;border-bottom:1px solid var(--line)}nav button{flex:0 1 auto}main{max-width:920px;margin:20px auto;padding:0 13px 30px}.intro,.panel,.info{background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px;margin-bottom:15px}.intro{background:#e5efff;border:0;text-align:center}h2{font-size:21px;color:var(--navy);margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field label{display:block;font-weight:700;margin-bottom:5px}input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font-size:16px;background:#fff;color:var(--ink)}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}.card{background:#f6f9fd;border:1px solid var(--line);border-radius:11px;padding:13px;overflow-wrap:anywhere}.card strong{display:block;color:var(--navy);font-size:22px;margin-top:4px}.hint,small{color:var(--muted);font-size:13px}.tool{display:none}.tool.active{display:block}.error{background:#fff0f0;color:var(--red);padding:10px;border-radius:8px;margin-top:10px}.hidden{display:none!important}.warning{background:#fff8e7;border-right:4px solid #e2a52c;padding:11px;border-radius:7px;font-size:13px;color:#624b19;margin-top:12px}.estimate-stage{display:grid;grid-template-columns:2fr 1fr;gap:8px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}.estimate-stage label{display:block;font-size:14px;font-weight:700;margin-bottom:4px}.line-item{display:grid;grid-template-columns:2fr 1fr 1.3fr 1.3fr;gap:8px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}.line-item label{font-size:13px;font-weight:700;display:block;margin-bottom:4px}.line-total{font-weight:700;color:var(--navy);padding:10px 4px}.total-box{background:#e8f2ff;border:1px solid #c9ddf7;border-radius:12px;padding:16px;margin-top:14px}.total-box strong{font-size:26px;color:var(--navy)}.info h3{font-size:17px;color:var(--navy);margin:12px 0 4px}.info p{margin:4px 0}.faq{border-top:1px solid var(--line);padding:10px 0}.faq:first-of-type{border:0}footer{text-align:center;color:var(--muted);padding:18px;max-width:920px;margin:auto}
 @media(max-width:600px){.grid,.results{grid-template-columns:1fr}.line-item{grid-template-columns:1fr 1fr}.line-item .item-name{grid-column:1/-1}.line-total{grid-column:1/-1;padding:2px 4px}nav button{flex:1 1 42%}header h1{font-size:27px}}
-@media print{header,nav,.actions,.intro{display:none!important}body{background:#fff}.tool{display:none!important}#budget{display:block!important}.panel{border:0}}
+@media print{header,nav,.actions,.intro{display:none!important}body{background:#fff}.tool{display:none!important}body:not(.print-home) #budget{display:block!important}body.print-home #homeEstimate{display:block!important}.panel{border:0}}
 </style>
 </head>
 <body>
 <header><h1>SmartLife Tools</h1><p>أدوات ذكية تجعل حياتك أسهل</p></header>
 <nav aria-label="أدوات الموقع">
-<button class="tab active" data-id="tiles">حاسبة السيراميك</button><button class="tab" data-id="concrete">حاسبة الخرسانة</button><button class="tab" data-id="blocks">حاسبة البلوك</button><button class="tab" data-id="paint">حاسبة الدهانات</button><button class="tab" data-id="budget">ميزانية البناء</button>
+<button class="tab" data-id="roomArea">مساحة الغرفة والحوائط</button><button class="tab active" data-id="tiles">حاسبة السيراميك</button><button class="tab" data-id="concrete">حاسبة الخرسانة</button><button class="tab" data-id="blocks">حاسبة البلوك</button><button class="tab" data-id="paint">حاسبة الدهانات</button><button class="tab" data-id="budget">ميزانية البناء</button><button class="tab" data-id="homeEstimate">تقدير تكلفة بناء منزل</button>
 </nav>
 <main id="main-content">
 <div class="intro"><h2>أدوات البناء والتشطيب</h2><p>حسابات تقديرية تساعدك على تخطيط الكميات والتكاليف قبل الشراء.</p></div>
+
+<section id="roomArea" class="tool">
+<div class="panel">
+<h2>حاسبة مساحة الغرفة والحوائط</h2>
+<p>أدخل قياسات الغرفة بالمتر فقط. ستعرف مساحة الأرضية ومساحة الحوائط بسهولة، دون الحاجة إلى أي خبرة هندسية.</p>
+<div class="grid">
+<div class="field"><label for="raLength">طول الغرفة (متر)</label><input id="raLength" type="number" min="0.01" step="any" inputmode="decimal" placeholder="مثال: 4"></div>
+<div class="field"><label for="raWidth">عرض الغرفة (متر)</label><input id="raWidth" type="number" min="0.01" step="any" inputmode="decimal" placeholder="مثال: 3"></div>
+<div class="field"><label for="raHeight">ارتفاع الحائط (متر)</label><input id="raHeight" type="number" min="0.01" step="any" inputmode="decimal" placeholder="مثال: 3"></div>
+<div class="field"><label for="raOpenings">مجموع مساحة الأبواب والشبابيك (م²) – اختياري</label><input id="raOpenings" type="number" min="0" step="any" inputmode="decimal" value="0"></div>
+</div>
+<div class="hint">طريقة القياس: قِس الطول والعرض من داخل الغرفة، وقِس ارتفاع الحائط من الأرض إلى السقف. أدخل مساحة الأبواب والشبابيك إذا أردت خصمها من الحوائط.</div>
+<div class="actions"><button id="roomAreaCalc">احسب المساحة</button><button class="secondary" id="roomAreaReset">إعادة ضبط</button></div>
+<div id="roomAreaErr" class="error hidden" role="alert"></div>
+<div id="roomAreaOut" class="results hidden" aria-live="polite"></div>
+<div class="warning">مساحة الحوائط هنا هي مجموع الحوائط الأربعة لغرفة مستطيلة أو مربعة. لا تشمل السقف. النتيجة تقديرية، ويُفضّل مراجعة القياسات قبل شراء المواد.</div>
+</div>
+</section>
+
 <section id="tiles" class="tool active">
 <div class="panel"><h2>أبعاد البلاط</h2><div class="grid">
 <div class="field"><label for="fL">طول بلاطة الأرضية (سم)</label><input id="fL" type="number" min="0.01" step="any" value="50"></div><div class="field"><label for="fW">عرض بلاطة الأرضية (سم)</label><input id="fW" type="number" min="0.01" step="any" value="50"></div>
@@ -46,6 +65,29 @@ header{background:var(--navy);color:white;text-align:center;padding:24px 12px}he
 </div>
 <div class="actions"><button id="budgetCalc">احسب الميزانية</button><button class="secondary" id="budgetReset">إعادة ضبط</button><button class="secondary" id="printBudget">طباعة / حفظ PDF</button></div><div id="budgetErr" class="error hidden" role="alert"></div><div id="budgetOut" class="total-box hidden" aria-live="polite"></div><p class="hint">هذه حاسبة ميزانية وليست مقايسة كميات تلقائية: يجب أن تحصل على الكميات من مخطط أو مهندس/مقاول، ثم تدخل أسعار السوق الفعلية. لا تتضمن البنود غير المدخلة.</p>
 </div></section>
+<section id="homeEstimate" class="tool">
+<div class="panel">
+<h2>حاسبة تقدير تكلفة بناء منزل</h2>
+<p>أدخل إجمالي المساحة المبنية لجميع الطوابق، ثم أدخل تكلفة المتر المربع التقديرية لكل مرحلة وفق عروض الأسعار في منطقتك. لا تستخدم الأداة أسعاراً افتراضية.</p>
+<div class="grid">
+<div class="field"><label for="heArea">إجمالي المساحة المبنية لجميع الطوابق (م²)</label><input id="heArea" type="number" min="0.01" step="any" value="100" inputmode="decimal"></div>
+<div class="field"><label for="heCurrency">اسم العملة</label><input id="heCurrency" type="text" maxlength="20" value="جنيه سوداني"></div>
+<div class="field"><label for="heContingency">احتياطي الطوارئ (%)</label><input id="heContingency" type="number" min="0" max="100" step="any" value="10" inputmode="decimal"></div>
+</div>
+<h3>تكلفة المتر المربع حسب مراحل البناء</h3>
+<p class="hint">أدخل سعر المتر المربع لكل مرحلة. إذا كانت مرحلة غير مشمولة في تقديرك، اترك قيمتها صفراً.</p>
+<div class="estimate-stage"><div><label for="heStructure">الهيكل الإنشائي (أساسات وأعمدة وأسقف)</label><input id="heStructure" type="number" min="0" step="any" value="0" inputmode="decimal"></div><div><label>تكلفة المرحلة</label><div class="line-total" id="heStructureTotal">0</div></div></div>
+<div class="estimate-stage"><div><label for="heWalls">المباني واللياسة</label><input id="heWalls" type="number" min="0" step="any" value="0" inputmode="decimal"></div><div><label>تكلفة المرحلة</label><div class="line-total" id="heWallsTotal">0</div></div></div>
+<div class="estimate-stage"><div><label for="heElectrical">الأعمال الكهربائية</label><input id="heElectrical" type="number" min="0" step="any" value="0" inputmode="decimal"></div><div><label>تكلفة المرحلة</label><div class="line-total" id="heElectricalTotal">0</div></div></div>
+<div class="estimate-stage"><div><label for="hePlumbing">السباكة والصرف</label><input id="hePlumbing" type="number" min="0" step="any" value="0" inputmode="decimal"></div><div><label>تكلفة المرحلة</label><div class="line-total" id="hePlumbingTotal">0</div></div></div>
+<div class="estimate-stage"><div><label for="heFinishing">التشطيبات (أرضيات ودهانات وأبواب وغيرها)</label><input id="heFinishing" type="number" min="0" step="any" value="0" inputmode="decimal"></div><div><label>تكلفة المرحلة</label><div class="line-total" id="heFinishingTotal">0</div></div></div>
+<div class="estimate-stage"><div><label for="heOther">إشراف ونقل ومصاريف أخرى لكل متر مربع</label><input id="heOther" type="number" min="0" step="any" value="0" inputmode="decimal"></div><div><label>تكلفة المرحلة</label><div class="line-total" id="heOtherTotal">0</div></div></div>
+<div class="actions"><button id="homeEstimateCalc">احسب تكلفة المنزل</button><button class="secondary" id="homeEstimateReset">إعادة ضبط</button><button class="secondary" id="homeEstimatePrint">طباعة / حفظ PDF</button></div>
+<div id="homeEstimateErr" class="error hidden" role="alert"></div>
+<div id="homeEstimateOut" class="total-box hidden" aria-live="polite"></div>
+<div class="warning">هذا تقدير مبدئي مبني على المساحة وأسعار المتر التي تدخلها، وليس مقايسة كميات أو عرض سعر ملزماً. لا يشمل تلقائياً ثمن الأرض أو التراخيص أو الأثاث أو أي بند لم تدخله. يجب مراجعة المخططات والكميات والأسعار مع مهندس ومقاول محلي، ولا تستخدمه لتحديد سلامة التصميم الإنشائي.</div>
+</div>
+</section>
 <section class="info"><h2>تنبيه مهم</h2><p>جميع النتائج تقديرية وتعتمد على صحة القياسات والكميات والأسعار التي تدخلها. لا تستخدم هذه الأدوات بديلاً عن المهندس أو المخططات والمواصفات المعتمدة، خصوصاً في الأعمال الإنشائية.</p></section>
 </main><footer>SmartLife Tools © <span id="year"></span> — أدوات مجانية للتقدير والتخطيط.</footer>
 <script>
@@ -58,14 +100,37 @@ const hide=(...ids)=>ids.forEach(id=>$(id).classList.add('hidden'));
 const err=(id,msg)=>show(id,msg);
 const valid=(id,min=0,max=Infinity)=>{const x=number(id);return Number.isFinite(x)&&x>=min&&x<=max};
 function resultCards(id,items){show(id,items.map(([k,v])=>`<div class="card">${k}<strong>${v}</strong></div>`).join(''));}
+
+function calcRoomArea(){
+hide('roomAreaErr','roomAreaOut');
+if(!['raLength','raWidth','raHeight'].every(x=>valid(x,0.000001))||!valid('raOpenings',0)){
+err('roomAreaErr','أدخل الطول والعرض والارتفاع بالمتر بأرقام أكبر من صفر، وتأكد من مساحة الفتحات.');
+return;
+}
+const length=number('raLength'),width=number('raWidth'),height=number('raHeight'),openings=number('raOpenings');
+const floor=length*width,perimeter=2*(length+width),grossWalls=perimeter*height;
+if(openings>grossWalls){err('roomAreaErr','مساحة الأبواب والشبابيك لا يمكن أن تكون أكبر من مساحة الحوائط كلها.');return;}
+const netWalls=grossWalls-openings;
+if(![floor,perimeter,grossWalls,netWalls].every(Number.isFinite)){err('roomAreaErr','الأرقام المدخلة كبيرة جداً ولا يمكن حسابها.');return;}
+resultCards('roomAreaOut',[
+['مساحة أرضية الغرفة',fmt(floor)+' م²'],
+['محيط الغرفة',fmt(perimeter)+' متر'],
+['مساحة الحوائط قبل الخصم',fmt(grossWalls)+' م²'],
+['مساحة الحوائط بعد خصم الفتحات',fmt(netWalls)+' م²']
+]);
+}
+
 function calcTiles(){hide('tileErr','tileOut');const ids=['fL','fW','wL','wW'];if(!ids.every(x=>valid(x,0.000001))||!valid('floorArea')||!valid('wallArea')||!valid('openArea')||!valid('tileWaste',0,100)){err('tileErr','راجع المدخلات: الأبعاد والمساحات يجب أن تكون صحيحة، والهدر بين 0 و100%.');return;}const floor=number('floorArea'),wall=number('wallArea'),open=number('openArea'),waste=number('tileWaste');if(open>wall){err('tileErr','مساحة الفتحات لا يمكن أن تتجاوز مساحة الحوائط.');return;}const fArea=number('fL')*number('fW')/10000,wArea=number('wL')*number('wW')/10000;const fCount=Math.ceil(floor*(1+waste/100)/fArea),wCount=Math.ceil((wall-open)*(1+waste/100)/wArea);if(!Number.isSafeInteger(fCount)||!Number.isSafeInteger(wCount)){err('tileErr','الأرقام المدخلة كبيرة جداً.');return;}resultCards('tileOut',[['بلاط الأرضيات',fmt(fCount)+' بلاطة'],['بلاط الحوائط',fmt(wCount)+' بلاطة'],['مساحة الحوائط الصافية',fmt(wall-open)+' م²'],['نسبة الهدر',fmt(waste)+'%']]);}
 function calcConcrete(){hide('concreteErr','concreteOut');if(!['cl','cw','cd'].every(x=>valid(x,0.000001))||!valid('ce',0,100)){err('concreteErr','أدخل أبعاداً موجبة ونسبة احتياط بين 0 و100%.');return;}const wet=number('cl')*number('cw')*number('cd')*(1+number('ce')/100),dry=wet*1.54,cement=dry/7,sand=dry*2/7,agg=dry*4/7,bags=cement/0.0347;if(![wet,dry,cement,sand,agg,bags].every(Number.isFinite)){err('concreteErr','تعذر الحساب بسبب كبر الأرقام.');return;}resultCards('concreteOut',[['حجم الخرسانة الرطب',fmt(wet)+' م³'],['أسمنت (أكياس 50 كجم تقريباً)',fmt(bags)],['حجم الأسمنت',fmt(cement)+' م³'],['حجم الرمل',fmt(sand)+' م³'],['حجم الحصى',fmt(agg)+' م³'],['الحجم الجاف التقديري',fmt(dry)+' م³']]);}
 function calcBlocks(){hide('blockErr','blockOut');if(!['ba','bl','bh'].every(x=>valid(x,0.000001))||!valid('be',0,100)){err('blockErr','راجع مساحة الجدار وأبعاد البلوك ونسبة الهدر.');return;}const face=number('bl')*number('bh')/10000,count=Math.ceil(number('ba')*(1+number('be')/100)/face);if(!Number.isSafeInteger(count)){err('blockErr','الأرقام المدخلة كبيرة جداً.');return;}resultCards('blockOut',[['عدد وحدات البلوك',fmt(count)],['مساحة وجه البلوك',fmt(face)+' م²'],['المساحة مع الهدر',fmt(number('ba')*(1+number('be')/100))+' م²']]);}
 function calcPaint(){hide('paintErr','paintOut');if(!valid('pa',0.000001)||!valid('pc',0.000001)||!valid('pn',1,20)||!Number.isInteger(number('pn'))||!valid('pe',0,100)){err('paintErr','أدخل مساحة وتغطية موجبتين، وعدد أوجه صحيحاً من 1 إلى 20، واحتياطاً بين 0 و100%.');return;}const base=number('pa')*number('pn')/number('pc'),total=base*(1+number('pe')/100);if(!Number.isFinite(total)){err('paintErr','الأرقام المدخلة كبيرة جداً.');return;}resultCards('paintOut',[['كمية الدهان التقديرية',fmt(total)+' لتر'],['قبل الاحتياط',fmt(base)+' لتر'],['عدد الأوجه',fmt(number('pn'))]]);}
 function calcBudget(){hide('budgetErr','budgetOut');if(!valid('contingency',0,100)){err('budgetErr','نسبة احتياطي الطوارئ يجب أن تكون بين 0 و100%.');return;}let subtotal=0,lines=[];for(let i=0;i<8;i++){const q=number('q'+i),p=number('p'+i);if(!Number.isFinite(q)||!Number.isFinite(p)||q<0||p<0){err('budgetErr','تأكد من أن جميع الكميات والأسعار أرقام صحيحة غير سالبة.');return;}const s=q*p;if(!Number.isFinite(s)){err('budgetErr','بعض القيم كبيرة جداً ولا يمكن حسابها.');return;}subtotal+=s;$('s'+i).textContent=fmt(s);lines.push(s);}if(!Number.isFinite(subtotal)){err('budgetErr','إجمالي المبالغ أكبر من النطاق الحسابي المسموح.');return;}const reserve=subtotal*number('contingency')/100,total=subtotal+reserve,currency=$('currency').value.trim()||'عملة غير محددة',project=$('projectName').value.trim();show('budgetOut',`<div>${project?`<div><b>المشروع:</b> ${escapeText(project)}</div>`:''}<div><b>العملة:</b> ${escapeText(currency)}</div><p>مجموع البنود: <b>${fmt(subtotal)} ${escapeText(currency)}</b></p><p>احتياطي الطوارئ (${fmt(number('contingency'))}%): <b>${fmt(reserve)} ${escapeText(currency)}</b></p><hr><div>الإجمالي التقديري</div><strong>${fmt(total)} ${escapeText(currency)}</strong>`);}
+function calcHomeEstimate(){hide('homeEstimateErr','homeEstimateOut');if(!valid('heArea',0.000001)||!valid('heContingency',0,100)){err('homeEstimateErr','أدخل مساحة مبنية أكبر من صفر واحتياطياً بين 0 و100%.');return;}const stages=[['heStructure','الهيكل الإنشائي'],['heWalls','المباني واللياسة'],['heElectrical','الأعمال الكهربائية'],['hePlumbing','السباكة والصرف'],['heFinishing','التشطيبات'],['heOther','الإشراف والنقل والمصاريف الأخرى']];const area=number('heArea');let rateTotal=0,details=[];for(const [id,label] of stages){if(!valid(id,0)){err('homeEstimateErr','راجع أسعار المتر: يجب أن تكون جميعها أرقاماً غير سالبة.');return;}const rate=number(id),cost=area*rate;if(!Number.isFinite(cost)){err('homeEstimateErr','إحدى القيم كبيرة جداً ولا يمكن حسابها.');return;}rateTotal+=rate;details.push([label,cost,id+'Total']);}const subtotal=area*rateTotal,reserve=subtotal*number('heContingency')/100,total=subtotal+reserve,currency=$('heCurrency').value.trim()||'عملة غير محددة';if(![subtotal,reserve,total].every(Number.isFinite)){err('homeEstimateErr','الإجمالي أكبر من النطاق الحسابي المسموح.');return;}for(const [label,cost,outId] of details){$(outId).textContent=fmt(cost)+' '+escapeText(currency);}show('homeEstimateOut',`<div><b>إجمالي المساحة المبنية:</b> ${fmt(area)} م²</div><div><b>مجموع تكلفة المتر لجميع المراحل:</b> ${fmt(rateTotal)} ${escapeText(currency)}/م²</div>${details.map(([label,cost])=>`<p>${label}: <b>${fmt(cost)} ${escapeText(currency)}</b></p>`).join('')}<hr><p>إجمالي تكلفة المراحل: <b>${fmt(subtotal)} ${escapeText(currency)}</b></p><p>احتياطي الطوارئ (${fmt(number('heContingency'))}%): <b>${fmt(reserve)} ${escapeText(currency)}</b></p><div>التكلفة التقديرية الإجمالية</div><strong>${fmt(total)} ${escapeText(currency)}</strong>`);}
+function resetHomeEstimate(){for(const id of ['heStructure','heWalls','heElectrical','hePlumbing','heFinishing','heOther'])$(id).value=0;for(const id of ['heStructureTotal','heWallsTotal','heElectricalTotal','hePlumbingTotal','heFinishingTotal','heOtherTotal'])$(id).textContent='0';$('heArea').value=100;$('heCurrency').value='جنيه سوداني';$('heContingency').value=10;hide('homeEstimateErr','homeEstimateOut');}
 function escapeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function reset(ids,values,errId,outId){Object.entries(values).forEach(([k,v])=>$(k).value=v);hide(errId,outId);}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tool').forEach(s=>s.classList.toggle('active',s.id===b.dataset.id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));}));
+$('roomAreaCalc').addEventListener('click',calcRoomArea);$('roomAreaReset').addEventListener('click',()=>{reset([],{raLength:'',raWidth:'',raHeight:'',raOpenings:0},'roomAreaErr','roomAreaOut');});
 $('tileCalc').addEventListener('click',calcTiles);$('concreteCalc').addEventListener('click',calcConcrete);$('blockCalc').addEventListener('click',calcBlocks);$('paintCalc').addEventListener('click',calcPaint);$('budgetCalc').addEventListener('click',calcBudget);
 $('tileReset').addEventListener('click',()=>{reset([],{},'tileErr','tileOut');Object.entries({fL:50,fW:50,wL:30,wW:60,floorArea:9,wallArea:17,openArea:0,tileWaste:0}).forEach(([k,v])=>$(k).value=v);});
 $('concreteReset').addEventListener('click',()=>reset([],{cl:4,cw:3,cd:0.1,ce:5},'concreteErr','concreteOut'));
@@ -73,6 +138,7 @@ $('blockReset').addEventListener('click',()=>reset([],{ba:20,bl:40,bh:20,be:5},'
 $('paintReset').addEventListener('click',()=>reset([],{pa:50,pc:10,pn:2,pe:10},'paintErr','paintOut'));
 $('budgetReset').addEventListener('click',()=>{for(let i=0;i<8;i++){$('q'+i).value=0;$('p'+i).value=0;$('s'+i).textContent='0';}$('projectName').value='';$('currency').value='جنيه سوداني';$('contingency').value=10;hide('budgetErr','budgetOut');});
 $('printBudget').addEventListener('click',()=>{if($('budgetOut').classList.contains('hidden'))calcBudget();if(!$('budgetOut').classList.contains('hidden'))window.print();});
+$('homeEstimateCalc').addEventListener('click',calcHomeEstimate);$('homeEstimateReset').addEventListener('click',resetHomeEstimate);$('homeEstimatePrint').addEventListener('click',()=>{if($('homeEstimateOut').classList.contains('hidden'))calcHomeEstimate();if(!$('homeEstimateOut').classList.contains('hidden')){document.body.classList.add('print-home');window.print();}});window.addEventListener('afterprint',()=>document.body.classList.remove('print-home'));
 $('year').textContent=new Date().getFullYear();
 </script>
 </body></html>
